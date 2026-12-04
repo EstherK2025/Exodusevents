@@ -1,0 +1,213 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#777;font-family:'Inter Tight'}
+.p{width:540px;height:675px;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px;margin-bottom:10px;background:var(--bg);color:var(--fg)}
+.digi{--bg:#fff;--fg:#0a0a0a;--ac:#2f6bff;--mute:rgba(0,0,0,.6);--line:rgba(0,0,0,.13)}
+.cyb{--bg:#0b0f0c;--fg:#e8f5ec;--ac:#3ddc84;--mute:rgba(232,245,236,.7);--line:rgba(61,220,132,.3)}
+.event{--bg:#fff;--fg:#0a0a0a;--ac:#b8924a;--mute:rgba(0,0,0,.6);--line:rgba(0,0,0,.13)}
+.ink{--bg:#1e1e1e;--fg:#fff;--ac:#d4ad62;--mute:rgba(255,255,255,.68);--line:rgba(255,255,255,.18)}
+.cyb::before,.digi::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:30px 30px;opacity:.35;pointer-events:none}
+.p>*{position:relative}
+.top,.bot{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-right:9px;vertical-align:1px}
+.bot{margin-top:auto;color:var(--mute)}
+.bot img{height:46px}
+.cyb .top,.cyb .bot,.digi .top{font-family:'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:none;font-weight:500}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.A{font-family:Anton;text-transform:uppercase;line-height:.93;letter-spacing:-.003em}
+.I{font-family:'Instrument Serif';font-style:italic;text-transform:none;font-weight:400}
+.M{font-family:'JetBrains Mono',monospace;font-weight:700;letter-spacing:-.04em}
+.ac{color:var(--ac)}
+.lead{font-size:16px;line-height:1.5;color:var(--mute)}
+.badge{align-self:flex-start;border:1.5px solid var(--fg);border-radius:99px;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.cyb .badge{border-color:var(--ac);color:var(--ac);font-family:'JetBrains Mono';letter-spacing:.02em;text-transform:none}
+.list{display:grid;gap:11px;font-size:16.5px;line-height:1.35}
+.list div{display:flex;gap:12px;align-items:flex-start}
+.list b{flex:none;min-width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ac);color:var(--ac);display:grid;place-items:center;font-size:12px;font-weight:700}
+.rule{height:1.5px;background:var(--fg);opacity:.9}
+.term{border:1px solid var(--line);border-radius:10px;background:rgba(4,10,6,.9);font-family:'JetBrains Mono';font-size:13px;line-height:1.8;padding:14px 16px;color:#cfe9d8}
+.term .w{color:#ffcc66}.term .g{color:#3ddc84}
+.tl{display:grid;gap:0;border-left:1.5px solid var(--ac);margin-left:6px}
+.tl div{position:relative;padding:0 0 12px 22px;font-size:14.5px;line-height:1.35}
+.tl div::before{content:"";position:absolute;left:-6px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.tl b{font-family:Anton;font-weight:400;font-size:19px;text-transform:uppercase;display:block;line-height:1.1}
+.cards3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cards3 div{border:1px solid var(--line);padding:14px 12px;display:grid;gap:8px;align-content:start}
+.cards3 b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:20px;line-height:1}
+.cards3 span{font-size:12px;color:var(--mute);line-height:1.35}
+.cards3 em{font-family:'JetBrains Mono';font-style:normal;font-size:12px;color:var(--ac)}
+.soc{display:flex;gap:10px}
+.soc div{flex:1;display:grid;justify-items:center;gap:6px;padding:14px 0 10px;border:1px solid var(--line);border-radius:14px}
+.soc svg{width:32px;height:32px}.soc span{font-size:12px;font-weight:600;color:var(--ac)}
+.vs{display:grid;grid-template-columns:1fr 1fr;border-top:1.5px solid var(--fg)}
+.vs>div{padding:14px 14px 4px 0;display:grid;gap:8px;align-content:start;font-size:14px;line-height:1.4}
+.vs>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.vs b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:24px}
+.mock{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;color:#0a0a0a;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.mock .bar{background:#111;padding:7px 10px;display:flex;gap:5px;align-items:center}.mock .bar i{width:7px;height:7px;border-radius:50%;background:#333}.mock .bar span{margin-left:8px;font-size:10px;color:rgba(255,255,255,.55);background:#000;border-radius:99px;padding:1px 10px}
+.wm{display:grid;gap:5px;justify-items:center;text-align:center;padding:18px 10px 16px}
+.wm small{font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#777}.wm b{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:38px;line-height:1}.wm b em{color:#b8924a}
+.wm .d{font-family:Anton;font-size:13px;letter-spacing:.08em}
+.cd{display:flex;gap:6px;margin-top:4px}.cd span{border:1px solid rgba(0,0,0,.2);padding:5px 9px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;display:grid}.cd strong{font-family:Anton;font-size:15px;font-weight:400}
+.tk{display:flex;gap:16px;align-items:center;background:#0a0a0a;color:#fff;border-radius:16px;padding:16px}
+.qr{width:96px;height:96px;flex:none;background:#fff;border-radius:6px;box-shadow:inset 0 0 0 7px #fff;background-image:linear-gradient(#fff 0 0),conic-gradient(from 90deg at 2px 2px,#000 25%,transparent 0),repeating-linear-gradient(45deg,#000 0 3px,transparent 3px 7px);background-size:30% 30%,14.28% 14.28%,auto;background-position:50% 50%,0 0,0 0;background-repeat:no-repeat,repeat,repeat}
+.tk small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;display:block}.tk b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:24px;display:block;line-height:1.1}.tk em{font-style:normal;color:#8fd19e;font-size:14px}
+.rubs{display:grid;gap:10px}
+.rubs div{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px}
+.rubs b{font-family:Anton;font-weight:400;font-size:30px;text-transform:uppercase}
+.rubs div>span{font-size:13px}
+.big{font-family:'JetBrains Mono';font-weight:700;letter-spacing:-.06em;line-height:.9}
+</style></head><body>
+
+
+<!-- 00 Bienvenue -->
+<div class="p ink" id="p00"><div class="top"><span><i></i>Lancement</span><span>Moncton · Canada</span></div>
+<div class="mid" style="align-items:center;text-align:center;gap:18px">
+<img src="monogramme-blanc.png" style="height:120px">
+<div class="A" style="font-size:96px">Bienvenue<br><span class="I ac" style="font-size:.9em">chez Exodus.</span></div>
+<p class="lead" style="max-width:400px">Le numérique en toute sécurité, et des événements pensés jusqu'au moindre détail.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+<span class="badge" style="border-color:#3ddc84;color:#3ddc84;font-family:'JetBrains Mono';text-transform:none;letter-spacing:0">ME-IT · Digital</span>
+<span class="badge" style="border-color:#d4ad62;color:#d4ad62">Événements</span>
+<span class="badge" style="border-color:#fff;color:#fff">La Min'Exodus</span></div></div>
+<div class="bot"><span>Glissez →</span><span>@ExodusEA__</span></div></div>
+<!-- 01 Lancement La Min'Exodus -->
+<div class="p ink" id="p01"><div class="top"><span><i></i>Nouveau</span><span>1 min · 3 rubriques</span></div>
+<div class="mid"><div class="A" style="font-size:74px">La <span class="I ac" style="font-size:1.1em">Min'</span>Exodus</div>
+<p class="lead">Une minute de conseils, d'idées et de « Le savais-tu ? » chaque semaine.</p>
+<div class="rubs">
+<div style="background:#fff;color:#0a0a0a"><b>La Min'<span class="M" style="color:#2f6bff;text-transform:none">Digi</span></b><span>Numérique</span></div>
+<div style="background:#0b0f0c;color:#e8f5ec;border:1px solid rgba(61,220,132,.4)"><b>La Min'<span class="M" style="color:#3ddc84;text-transform:none">Cyb</span></b><span>Cybersécurité</span></div>
+<div style="background:#fff;color:#0a0a0a"><b>La Min'<span class="I" style="color:#b8924a">Event</span></b><span>Événementiel</span></div></div></div>
+<div class="bot"><span>Exodus</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 02 Exodus deux divisions -->
+<div class="p event" id="p02"><div class="top"><span><i></i>Qui sommes-nous</span><span>Moncton · Canada</span></div>
+<div class="mid"><img src="exodus-script-noir.png" style="width:78%;margin-bottom:6px">
+<div class="A" style="font-size:44px">Deux expertises,<br><span class="I ac" style="font-size:1.1em">une seule exigence.</span></div>
+<div class="vs"><div><b>Exodus Digital</b><span class="lead" style="font-size:13.5px">ME-IT : sites et applications web, systèmes, formations et conférences en cybersécurité.</span></div>
+<div><b>Exodus Events</b><span class="lead" style="font-size:13.5px">Sites de mariage et d'événements, billetterie, planification d'événements.</span></div></div></div>
+<div class="bot"><span>De la genèse à l'exaucement</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 03 Cyb question choc -->
+<div class="p cyb" id="p03"><div class="top"><span><i></i>me-it · cybersécurité</span><span>[03]</span></div>
+<div class="mid"><div class="A" style="font-size:78px">Votre<br>organisation<br>est-elle<br><span class="I ac" style="font-size:1.1em">protégée ?</span></div>
+<div class="term">$ me-it --diagnostic<br>&gt; mots de passe ...... <span class="w">3 faibles</span><br>&gt; hameçonnage ........ <span class="w">risque élevé</span><br>&gt; équipe formée ...... <span class="g">bientôt ✓</span></div></div>
+<div class="bot"><span>ME-IT · Exodus Digital</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 04 Cyb hameçonnage -->
+<div class="p cyb" id="p04"><div class="top"><span><i></i>La Min'Cyb</span><span>Le savais-tu ?</span></div>
+<div class="mid"><span class="badge">Hameçonnage</span>
+<div class="A" style="font-size:60px">3 signes d'un<br>courriel <span class="I ac" style="font-size:1.1em">piégé</span></div>
+<div class="list"><div><b>1</b><span><strong>L'urgence :</strong> « Votre compte sera bloqué dans 24 h ».</span></div>
+<div><b>2</b><span><strong>L'expéditeur :</strong> une adresse qui imite presque celle d'une vraie entreprise.</span></div>
+<div><b>3</b><span><strong>Le lien :</strong> survolez-le avant de cliquer ; l'adresse ne correspond pas.</span></div></div>
+<p class="lead" style="font-size:14px">Un doute ? Ne cliquez pas : contactez l'organisation par un autre moyen.</p></div>
+<div class="bot"><span>ME-IT · Exodus Digital</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 05 Cyb mots de passe -->
+<div class="p cyb" id="p05"><div class="top"><span><i></i>La Min'Cyb</span><span>Bons réflexes</span></div>
+<div class="mid"><div class="A" style="font-size:64px">Un mot de passe<br><span class="I ac" style="font-size:1.1em">solide</span>, c'est…</div>
+<div class="list"><div><b>✓</b><span><strong>Long :</strong> une phrase de passe vaut mieux qu'un mot court.</span></div>
+<div><b>✓</b><span><strong>Unique :</strong> un mot de passe différent pour chaque compte.</span></div>
+<div><b>✓</b><span><strong>Protégé :</strong> activez la double authentification.</span></div>
+<div><b>✓</b><span><strong>Rangé :</strong> utilisez un gestionnaire de mots de passe.</span></div></div></div>
+<div class="bot"><span>ME-IT · Exodus Digital</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 06 Cyb formations PME -->
+<div class="p cyb" id="p06"><div class="top"><span><i></i>me-it · cyber.training</span><span>PME</span></div>
+<div class="mid"><div class="A" style="font-size:66px">Votre équipe,<br>première ligne<br><span class="I ac" style="font-size:1.1em">de défense.</span></div>
+<p class="lead">Des formations concrètes, sans jargon, pour les petites et moyennes entreprises.</p>
+<div class="list"><div><b>›</b><span>Hameçonnage et arnaques</span></div><div><b>›</b><span>Mots de passe et double authentification</span></div><div><b>›</b><span>Protection des données</span></div><div><b>›</b><span>Bonnes pratiques au bureau et en télétravail</span></div></div></div>
+<div class="bot"><span>contact@exoduseagency.ca</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 07 Cyb conférences -->
+<div class="p cyb" id="p07"><div class="top"><span><i></i>me-it · cyber.talks</span><span>Écoles &amp; entreprises</span></div>
+<div class="mid"><div class="A" style="font-size:70px">Conférences en<br><span class="I ac" style="font-size:1.1em">cybersécurité</span></div>
+<div class="vs" style="border-color:var(--ac)"><div><b>Écoles</b><span class="lead" style="font-size:13.5px">Élèves, parents, personnel : réseaux sociaux, identité en ligne, cyberintimidation.</span></div>
+<div><b>Entreprises</b><span class="lead" style="font-size:13.5px">Équipes et direction : comprendre les menaces actuelles et s'en protéger.</span></div></div>
+<p class="lead" style="font-size:14px">En français ou en anglais. Réservez une date pour votre établissement.</p></div>
+<div class="bot"><span>contact@exoduseagency.ca</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 08 Digi site ou facebook -->
+<div class="p digi" id="p08"><div class="top"><span><i></i>La Min'Digi</span><span>[web.dev]</span></div>
+<div class="mid"><div class="A" style="font-size:58px">Page Facebook<br>ou <span class="I ac" style="font-size:1.1em">site web ?</span></div>
+<div class="vs"><div><b>Page Facebook</b><span>✓ Gratuite et rapide<br>✓ Idéale pour échanger<br>✗ Les règles appartiennent à la plateforme<br>✗ Image moins professionnelle</span></div>
+<div><b>Site web</b><span>✓ Votre adresse, votre image<br>✓ Trouvé sur Google<br>✓ Réservations, paiements<br>✓ Vous en êtes propriétaire</span></div></div>
+<p class="lead" style="font-size:14px">Le bon choix ? Souvent les deux, reliés entre eux.</p></div>
+<div class="bot"><span>Exodus Digital</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 09 Digi mobile -->
+<div class="p digi" id="p09"><div class="top"><span><i></i>La Min'Digi</span><span>Le savais-tu ?</span></div>
+<div class="mid"><span class="badge">Le savais-tu ?</span>
+<div class="A" style="font-size:66px">La plupart de<br>vos visiteurs<br>arrivent par leur<br><span class="I ac" style="font-size:1.1em">téléphone.</span></div>
+<p class="lead">Un site pensé d'abord pour le mobile : texte lisible, boutons faciles à toucher, pages rapides. Sinon, ils partent.</p></div>
+<div class="bot"><span>Exodus Digital</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 10 Digi systèmes -->
+<div class="p digi" id="p10"><div class="top"><span><i></i>La Min'Digi</span><span>[os.setup]</span></div>
+<div class="mid"><div class="A" style="font-size:52px">3 signes que votre<br>ordinateur doit être<br><span class="I ac" style="font-size:1.1em">reconfiguré</span></div>
+<div class="list"><div><b>1</b><span>Il met plusieurs minutes à démarrer.</span></div><div><b>2</b><span>Les mises à jour échouent ou sont en attente depuis longtemps.</span></div><div><b>3</b><span>Des logiciels inconnus se sont installés.</span></div></div>
+<p class="lead" style="font-size:14px">Installation et configuration de systèmes : postes de travail, laboratoires d'école, comptes et sauvegardes.</p></div>
+<div class="bot"><span>Exodus Digital · ME-IT</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 11 Digi sites & applis -->
+<div class="p digi" id="p11"><div class="top"><span><i></i>me-it · web.dev</span><span>Sites &amp; applications</span></div>
+<div class="mid"><div class="A" style="font-size:64px">Votre projet<br>numérique,<br><span class="I ac" style="font-size:1.1em">sans stress.</span></div>
+<div class="list"><div><b>›</b><span>Sites d'entreprise et d'organisation</span></div><div><b>›</b><span>Applications web sur mesure : réservations, inscriptions, paiements</span></div><div><b>›</b><span>Hébergement, nom de domaine, mises à jour</span></div></div></div>
+<div class="bot"><span>contact@exoduseagency.ca</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 12 Event quand commencer -->
+<div class="p event" id="p12"><div class="top"><span><i></i>La Min'Event</span><span>Mariage</span></div>
+<div class="mid" style="gap:14px"><div class="A" style="font-size:50px">Quand commencer à<br><span class="I ac" style="font-size:1.15em">organiser son mariage ?</span></div>
+<div class="tl"><div><b>12 mois avant</b>Budget, date et lieu</div><div><b>9 mois avant</b>Traiteur, photographe, DJ</div><div><b>6 mois avant</b>Tenues, décoration, site de mariage</div><div><b>3 mois avant</b>Menus, plan de table, déroulé</div><div style="padding-bottom:0"><b>1 mois avant</b>Confirmations et derniers réglages</div></div></div>
+<div class="bot"><span>Exodus · on planifie à l'avance</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 13 Event essentiels -->
+<div class="p event" id="p13"><div class="top"><span><i></i>La Min'Event</span><span>Check-list</span></div>
+<div class="mid"><div class="A" style="font-size:60px">Les 5 essentiels<br><span class="I ac" style="font-size:1.1em">d'un mariage</span></div>
+<div class="list"><div><b>1</b><span>Un budget réaliste, posé dès le départ</span></div><div><b>2</b><span>Une liste d'invités définitive</span></div><div><b>3</b><span>Un lieu réservé tôt</span></div><div><b>4</b><span>Un déroulé de la journée minute par minute</span></div><div><b>5</b><span>Une personne qui coordonne le jour J</span></div></div></div>
+<div class="bot"><span>Exodus Events</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 14 Event planner -->
+<div class="p ink" id="p14"><div class="top"><span><i></i>Chez Exodus</span><span>On planifie à l'avance</span></div>
+<div class="mid"><div class="A" style="font-size:48px">On ne fait pas tout<br><span class="I ac" style="font-size:1.15em">à la dernière minute&nbsp;!</span></div>
+<div class="list"><div><b>✓</b><span>Un planner personnalisé</span></div><div><b>✓</b><span>Une timeline cohérente et des échéances adaptées</span></div><div><b>✓</b><span>La coordination entre les équipes</span></div><div><b>✓</b><span>Un accompagnement étape par étape, sans vous brusquer</span></div></div></div>
+<div class="bot"><span>Exodus Events</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 15 Event site de mariage -->
+<div class="p event" id="p15"><div class="top"><span><i></i>Exodus Digital</span><span>i. Site de mariage</span></div>
+<div class="mid"><div class="A" style="font-size:54px">Votre mariage<br>a son <span class="I ac" style="font-size:1.12em">site.</span></div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i><span>votremariage.ca</span></div><div class="wm"><small>Nous nous marions</small><b>Amara <em>&amp;</em> Josué</b><span class="d">20 · 06 · 2027 — Moncton</span><div class="cd"><span><strong>248</strong>jours</span><span><strong>RSVP</strong>en ligne</span><span><strong>FR/EN</strong>bilingue</span></div></div></div>
+<p class="lead" style="font-size:13.5px">Histoire, programme, RSVP et menus, liste de cadeaux, hébergement, accès protégé, galerie photo.</p></div>
+<div class="bot"><span>Exemple fictif</span><img src="monogramme-noir.png"></div></div>
+
+<!-- 16 Event plateforme -->
+<div class="p ink" id="p16"><div class="top"><span><i></i>Exodus Digital</span><span>iii. Plateforme</span></div>
+<div class="mid"><div class="A" style="font-size:54px">Billetterie,<br>paiements,<br><span class="I ac" style="font-size:1.12em">entrées contrôlées.</span></div>
+<div class="tk" style="background:#fff;color:#0a0a0a"><div class="qr"></div><div><small>Billet · Gala</small><b>Soirée Noir &amp; Blanc</b><em style="color:#2e9c5a">✓ Valide · scanné</em></div></div>
+<div class="list" style="font-size:14.5px"><div><b>›</b><span>QR code unique, scan anti-réutilisation</span></div><div><b>›</b><span>Paiement carte et virement Interac</span></div><div><b>›</b><span>Tableau de bord et exports</span></div></div></div>
+<div class="bot"><span>Exemple fictif</span><img src="monogramme-blanc.png"></div></div>
+
+<!-- 17 Suivez-nous -->
+<div class="p ink" id="p17"><div class="top"><span><i></i>Restons connectés</span><span>La Min'Exodus</span></div>
+<div class="mid" style="align-items:center;text-align:center;gap:20px"><img src="monogramme-blanc.png" style="height:90px">
+<div class="A" style="font-size:72px">Suivez-<span class="I ac" style="font-size:1.1em">nous</span></div>
+<div class="soc" style="width:100%">
+<div><svg viewBox="0 0 24 24"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3Z" fill="currentColor"/></svg><span>TikTok</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21Z" fill="currentColor"/></svg><span>Facebook</span></div></div>
+<span style="font-size:15px;font-weight:600;display:inline-flex;align-items:center;color:#fff"><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:4px"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3Z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@ExodusEA__</span>
+  <span style="font-size:15px;font-weight:600;display:inline-flex;align-items:center;color:#fff"><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21Z" fill="currentColor"/></svg>Exodus Events Agency</span>
+<p class="lead">Une minute de conseils numériques, cyber et événementiels, chaque semaine.</p></div>
+<div class="bot" style="justify-content:center"><span style="color:#fff">contact@exoduseagency.ca</span></div></div>
+
+<!-- 18 Contact -->
+<div class="p cyb" id="p18"><div class="top"><span><i></i>./demarrer-un-projet</span><span>Exodus</span></div>
+<div class="mid"><div class="A" style="font-size:70px">Un projet ?<br><span class="I ac" style="font-size:1.1em">Parlons-en.</span></div>
+<div class="term">$ contact --exodus<br>&gt; courriel ... <span class="g">contact@exoduseagency.ca</span><br>&gt; tiktok/insta <span class="g">@ExodusEA__</span><br>&gt; ville ..... Moncton, NB<br>&gt; échange ... <span class="g">gratuit ✓</span></div>
+<p class="lead">Sites web, systèmes, cybersécurité, sites d'événements : écrivez-nous, nous répondons rapidement.</p></div>
+<div class="bot"><span>Lien en bio</span><img src="monogramme-blanc.png"></div></div>
+</body></html>

@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#0b0f0c}
+#v{position:relative;width:540px;height:960px;overflow:hidden;color:#e8f5ec;font-family:'Inter Tight';
+ background-color:#0b0f0c;background-image:linear-gradient(rgba(61,220,132,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(61,220,132,.06) 1px,transparent 1px);background-size:36px 36px}
+canvas{position:absolute;inset:0}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:44px;opacity:0}
+.mono{font-family:'JetBrains Mono',monospace}
+.g{color:#3ddc84}
+.tag{font-size:15px;letter-spacing:.04em;display:flex;gap:10px;align-items:center}
+.tag i{width:9px;height:9px;border-radius:50%;background:#3ddc84;box-shadow:0 0 12px #3ddc84}
+.big{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:150px;letter-spacing:-.06em;line-height:.9}
+.A{font-family:Anton;text-transform:uppercase;line-height:.92}
+.I{font-family:'Instrument Serif';font-style:italic;text-transform:none;font-weight:400}
+.term{border:1px solid rgba(61,220,132,.4);border-radius:12px;background:rgba(4,10,6,.95);box-shadow:0 30px 80px -20px rgba(61,220,132,.45)}
+.term .bar{padding:12px 16px;border-bottom:1px solid rgba(61,220,132,.2);display:flex;gap:7px;align-items:center;font-size:12px;color:rgba(232,245,236,.5)}
+.term .bar b{width:10px;height:10px;border-radius:50%;background:#2b3a30;display:inline-block}
+.term pre{font-family:'JetBrains Mono',monospace;font-size:17px;line-height:1.8;padding:20px;white-space:pre-wrap;min-height:420px;color:#cfe9d8}
+.w{color:#ffcc66}.cur{display:inline-block;width:.6em;height:1.1em;background:#3ddc84;vertical-align:-.2em}
+.mod{position:absolute;left:44px;right:44px;border:1px solid rgba(61,220,132,.4);background:rgba(10,20,13,.96);padding:18px 22px 20px;display:grid;gap:8px}
+.mod .top{display:flex;justify-content:space-between;font-size:15px}
+.mod h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:36px;line-height:.95;color:#fff}
+.mod p{font-size:16px;color:rgba(232,245,236,.72);line-height:1.45}
+.pill{font-family:'JetBrains Mono',monospace;font-size:20px;border:1px solid rgba(61,220,132,.5);border-radius:99px;padding:12px 22px;align-self:flex-start}
+.cta{background:#3ddc84;color:#04150b;border-radius:99px;padding:18px 30px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:20px;align-self:center}
+.scan{position:absolute;left:0;right:0;height:140px;background:linear-gradient(transparent,rgba(61,220,132,.12),transparent);pointer-events:none}
+.ev{position:absolute;left:40px;right:40px;border:1px solid rgba(0,0,0,.14);background:#fff;padding:18px 20px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.evh{display:flex;align-items:baseline;gap:12px}.evh b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1}
+.evp{font-size:16px;color:rgba(0,0,0,.6);margin-top:8px}
+.br{margin-top:14px;border:1px solid rgba(0,0,0,.15);border-radius:8px;overflow:hidden}
+.brb{background:#111;padding:8px 12px;display:flex;gap:6px;align-items:center}.brb i{width:8px;height:8px;border-radius:50%;background:#333}.brb span{margin-left:8px;font-size:11px;color:rgba(255,255,255,.5);background:#000;border-radius:99px;padding:2px 12px}
+.wm{display:grid;gap:6px;justify-items:center;text-align:center;padding:20px 10px 18px}
+.wm small{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#777}.wm b{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:44px;line-height:1}.wm b em{color:#b8924a}
+.wm span{font-family:Anton;font-size:14px;letter-spacing:.08em}.cd{display:flex;gap:8px;margin-top:4px}.cd span{border:1px solid rgba(0,0,0,.2);padding:6px 10px;font-family:'Inter Tight';font-size:9px;letter-spacing:.1em;text-transform:uppercase;display:grid}.cd strong{font-family:Anton;font-size:17px;font-weight:400}
+.tk{margin-top:14px;display:flex;gap:16px;align-items:center;background:#0a0a0a;color:#fff;border-radius:14px;padding:14px}
+.tk small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;display:block}.tk b{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:22px;display:block}.tk em{font-style:normal;color:#8fd19e;font-size:14px}
+.qr2{width:84px;height:84px;flex:none;background:#fff;border-radius:6px;box-shadow:inset 0 0 0 6px #fff;background-image:linear-gradient(#fff 0 0),conic-gradient(from 90deg at 2px 2px,#000 25%,transparent 0),repeating-linear-gradient(45deg,#000 0 3px,transparent 3px 7px);background-size:30% 30%,14.28% 14.28%,auto;background-position:50% 50%,0 0,0 0;background-repeat:no-repeat,repeat,repeat}
+.soc{display:flex;gap:16px;justify-content:center}
+.soc div{display:grid;justify-items:center;gap:8px;width:120px;padding:18px 0 14px;border:1px solid rgba(61,220,132,.45);border-radius:18px;background:rgba(10,20,13,.9)}
+.soc svg{width:44px;height:44px;color:#fff}.soc span{font-family:'JetBrains Mono',monospace;font-size:15px;color:#3ddc84}
+</style></head><body><div id="v">
+<canvas id="rain" width="540" height="960"></canvas>
+<div class="scan" id="scan"></div>
+
+<div class="s" id="s1" style="align-items:center;text-align:center;gap:22px">
+  <span class="mono tag g" style="justify-content:center"><i></i>Exodus Digital presents</span>
+  <div class="big" id="logo"></div>
+  <span class="mono" style="font-size:16px;color:rgba(232,245,236,.6)">web · systems · cybersecurity</span>
+</div>
+
+<div class="s" id="s2" style="gap:24px">
+  <span class="mono tag g"><i></i>running diagnostic…</span>
+  <div class="term"><div class="bar"><b></b><b></b><b></b><span style="margin-left:8px">me-it@exodus:~</span></div><pre id="tb"></pre></div>
+</div>
+
+<div class="s" id="s3" style="gap:18px">
+  <div class="A" style="font-size:86px" id="q1">Is your<br>organization</div>
+  <div class="A" style="font-size:86px" id="q2">really<br><span class="I g" style="font-size:1.1em">protected?</span></div>
+</div>
+
+<div class="s" id="s4">
+  <span class="mono tag g" style="position:absolute;top:100px;left:44px"><i></i>ME-IT · our services</span>
+  <div class="mod" id="m1" style="top:150px"><div class="top mono"><span class="g">[01]</span><span style="opacity:.5">web.dev</span></div><h3>Websites &amp;<br>web applications</h3><p>Fast, secure and mobile-first.</p></div>
+  <div class="mod" id="m2" style="top:345px"><div class="top mono"><span class="g">[02]</span><span style="opacity:.5">os.setup</span></div><h3>Operating<br>systems</h3><p>Installation and setup of your computers.</p></div>
+  <div class="mod" id="m3" style="top:540px"><div class="top mono"><span class="g">[03]</span><span style="opacity:.5">cyber.training</span></div><h3>Cybersecurity<br>training</h3><p>Phishing, passwords, good habits.</p></div>
+  <div class="mod" id="m4" style="top:735px"><div class="top mono"><span class="g">[04]</span><span style="opacity:.5">cyber.talks</span></div><h3>Talks for schools<br>&amp; businesses</h3><p>Understand cyber threats and stay protected.</p></div>
+</div>
+
+<div class="s" id="s5" style="gap:22px">
+  <span class="mono tag g"><i></i>who is it for?</span>
+  <div class="A" style="font-size:96px" id="w1">Businesses</div>
+  <div class="A" style="font-size:96px" id="w2">Schools</div>
+  <div class="A" style="font-size:78px" id="w3">Organizations</div>
+</div>
+
+<div id="light" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+<div class="s" id="s7" style="gap:16px;color:#0a0a0a">
+  <span style="font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;display:flex;gap:10px;align-items:center"><i style="width:8px;height:8px;border-radius:50%;background:#0a0a0a;display:inline-block"></i>Exodus Digital · Division 02</span>
+  <div class="A" style="font-size:84px" id="e1">And for your</div>
+  <div class="A" style="font-size:84px" id="e2"><span class="I" style="font-size:1.12em">events?</span></div>
+  <p id="e3" style="font-size:20px;color:rgba(0,0,0,.6);line-height:1.45;max-width:400px">Your event starts online.</p>
+</div>
+<div class="s" id="s8" style="color:#0a0a0a;padding:0">
+  <div class="ev" id="c1" style="top:100px">
+    <div class="evh"><span class="I" style="font-size:30px">i.</span><b>Wedding website</b></div>
+    <div class="br"><div class="brb"><i></i><i></i><i></i><span>yourwedding.ca</span></div>
+      <div class="wm"><small>We're getting married</small><b>Amara <em>&amp;</em> Josué</b><span>20 · 06 · 2027 — Moncton</span><div class="cd"><span><strong>248</strong>days</span><span><strong>14</strong>h</span><span><strong>RSVP</strong>online</span></div></div></div>
+  </div>
+  <div class="ev" id="c2" style="top:455px">
+    <div class="evh"><span class="I" style="font-size:30px">ii.</span><b>Event website</b></div>
+    <p class="evp">Schedule · countdown · registration · EN / FR</p>
+  </div>
+  <div class="ev" id="c3" style="top:600px">
+    <div class="evh"><span class="I" style="font-size:30px">iii.</span><b>Custom platform</b></div>
+    <p class="evp">QR ticketing · card &amp; Interac payments · entry scanning</p>
+    <div class="tk"><div class="qr2"></div><div><small>Ticket · Gala</small><b>Black &amp; White Night</b><em>✓ Valid · scanned</em></div></div>
+  </div>
+</div>
+
+<div class="s" id="s6" style="align-items:center;text-align:center;gap:16px">
+  <img src="monogramme-blanc.png" style="height:150px" id="mono">
+  <div class="big" style="font-size:66px;letter-spacing:-.04em">EXODUS<br>DIGITAL</div>
+  <div class="mono" style="font-size:17px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><span class="pill" style="font-size:15px;padding:8px 16px">ME-IT</span><span class="pill" style="font-size:15px;padding:8px 16px">Event websites</span></div>
+  <span style="font-size:18px;color:rgba(232,245,236,.75);max-width:400px;line-height:1.45">Web · systems · cybersecurity · wedding websites · ticketing</span>
+  <span class="cta">./contact-us →</span>
+  <span class="mono" style="font-size:21px;color:#fff">contact@exoduseagency.ca</span>
+  <span class="mono" style="font-size:17px;color:rgba(232,245,236,.7)">link in bio</span>
+</div>
+<div class="s" id="s9" style="align-items:center;text-align:center;gap:26px">
+  <span class="mono tag g" style="justify-content:center"><i></i>stay connected</span>
+  <div class="A" style="font-size:92px">Follow <span class="I g" style="font-size:1.1em">us</span></div>
+  <div class="soc"><div><svg viewBox="0 0 24 24"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3Z" fill="currentColor"/></svg><span>TikTok</span></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></div>
+<div><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21Z" fill="currentColor"/></svg><span>Facebook</span></div></div>
+  <span class="mono" style="font-size:17px;color:#fff;display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:4px"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3Z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@ExodusEA__</span>
+  <span class="mono" style="font-size:17px;color:#fff;display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21Z" fill="currentColor"/></svg>Exodus Events Agency</span>
+  <span style="font-size:20px;color:rgba(232,245,236,.8);max-width:400px;line-height:1.45">Watch <b style="color:#fff">La Min'Exodus</b>: one minute of digital, cyber and event tips.</span>
+  <span class="mono" style="font-size:22px;color:#3ddc84;font-weight:700;display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>exoduseagency.ca</span>
+  <span class="mono" style="font-size:19px;color:#fff">contact@exoduseagency.ca</span>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const io=(t,a,b,fi=.35,fo=.35)=>cl(Math.min((t-a)/fi,(b-t)/fo));  // fondu entrée/sortie
+// pluie binaire déterministe
+const rc=$('rain').getContext('2d'); const fs=15, cols=Math.ceil(540/fs);
+const seed=i=>{let x=Math.sin(i*12.9898)*43758.5453;return x-Math.floor(x)};
+function rain(t){rc.clearRect(0,0,540,960);rc.font=fs+'px JetBrains Mono';
+ for(let c=0;c<cols;c++){const sp=60+seed(c)*120, off=seed(c+99)*1400; const head=((t*sp+off)%1300)-200;
+  for(let k=0;k<14;k++){const y=head-k*fs; if(y<0||y>960)continue; const a=(1-k/14)*.28;
+   rc.fillStyle=`rgba(61,220,132,${a})`; rc.fillText(seed(c*31+Math.floor(t*8)+k)>.5?'1':'0',c*fs,y);}}}
+const lines=[["p","$ me-it --diagnostic"],["","\n> website ............. "],["g","OK"],["","\n> computers (12) ...... "],["g","up to date"],["","\n> passwords ........... "],["w","3 weak"],["","\n> phishing ............ "],["w","high risk"],["p","\n\n$ me-it --protect"],["","\n> security fixes ...... "],["g","applied"],["","\n> team ................ "],["g","trained"],["p","\n\n$ "],["g","system protected ✓"]];
+const total=lines.reduce((a,l)=>a+l[1].length,0);
+function term(n){let o="",r=n;for(const [c,s] of lines){if(r<=0)break;const t=s.slice(0,r);r-=s.length;
+ o+=c==='p'?`<span class="g">${t}</span>`:c==='g'?`<span class="g">${t}</span>`:c==='w'?`<span class="w">${t}</span>`:t}return o+'<span class="cur"></span>'}
+window.render=function(t){
+ rain(t); $('scan').style.top=(((t*260)%1300)-200)+'px';
+ // S1 0-2.6
+ $('s1').style.opacity=io(t,0,2.6,.3,.4);
+ const L="ME-IT"; const n=Math.floor(cl((t-.3)/1.2)*L.length); $('logo').innerHTML=L.slice(0,n).replace('-','<span class="g">-</span>')+(Math.floor(t*3)%2?'<span class="cur" style="width:.5em"></span>':'<span style="display:inline-block;width:.5em"></span>');
+ // S2 2.6-7
+ $('s2').style.opacity=io(t,2.6,7,.3,.4); $('s2').style.transform=`translateY(${(1-ease((t-2.6)/.6))*40}px)`;
+ $('tb').innerHTML=term(Math.floor(cl((t-2.9)/3.4)*total));
+ // S3 7-9.4
+ $('s3').style.opacity=io(t,7,9.4,.25,.35);
+ $('q1').style.transform=`translateX(${(1-ease((t-7)/.6))*-120}px)`; $('q2').style.transform=`translateX(${(1-ease((t-7.3)/.6))*120}px)`;
+ // S4 9.4-15.4 modules
+ $('s4').style.opacity=io(t,9.4,15.4,.25,.4);
+ ['m1','m2','m3','m4'].forEach((id,i)=>{const a=9.6+i*1.2, e=ease((t-a)/.6); const el=$(id);
+  el.style.opacity=cl((t-a)/.4); el.style.transform=`translateX(${(1-e)*540}px)`;
+  el.style.boxShadow= (t>a+.5&&t<a+1.2)?'0 0 0 1px #3ddc84,0 20px 60px -20px rgba(61,220,132,.7)':'none';});
+ // S5 15.4-17.6
+ $('s5').style.opacity=io(t,15.4,17.6,.25,.35);
+ ['w1','w2','w3'].forEach((id,i)=>{const e=ease((t-15.6-i*.3)/.5); $(id).style.opacity=e; $(id).style.transform=`translateY(${(1-e)*50}px)`});
+ // S6 17.6-21
+ const L7=io(t,17.6,25.2,.5,.5); $('light').style.opacity=L7; $('rain').style.opacity=1-L7; $('scan').style.opacity=1-L7;
+ $('s7').style.opacity=io(t,17.8,20.2,.3,.35);
+ ['e1','e2','e3'].forEach((id,i)=>{const e=ease((t-18-i*.25)/.55); $(id).style.opacity=e; $(id).style.transform=`translateY(${(1-e)*40}px)`});
+ $('s8').style.opacity=io(t,20.2,25.2,.25,.4);
+ ['c1','c2','c3'].forEach((id,i)=>{const a=20.3+i*1.1, e=ease((t-a)/.6); $(id).style.opacity=cl((t-a)/.35); $(id).style.transform=`translateY(${(1-e)*120}px) rotate(${(1-e)*(i%2?3:-3)}deg)`});
+ $('s6').style.opacity=io(t,25.2,29.4,.45,.4);
+ $('s9').style.opacity=cl((t-29.4)/.4); document.querySelectorAll('.soc div').forEach((d,i)=>{const e=ease((t-29.6-i*.18)/.5); d.style.opacity=e; d.style.transform=`translateY(${(1-e)*40}px) scale(${.85+e*.15})`}); const e6=ease((t-25.2)/.8); $('mono').style.transform=`scale(${.7+e6*.3})`;
+};
+window.render(0);
+</script></body></html>

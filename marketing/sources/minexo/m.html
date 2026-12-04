@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden}
+#v{position:relative;width:540px;height:960px;overflow:hidden;font-family:'Inter Tight';background:var(--bg);color:var(--fg)}
+.digi{--bg:#ffffff;--fg:#0a0a0a;--ac:#2f6bff;--mute:rgba(0,0,0,.6);--line:rgba(0,0,0,.14)}
+.cyb{--bg:#0b0f0c;--fg:#e8f5ec;--ac:#3ddc84;--mute:rgba(232,245,236,.7);--line:rgba(61,220,132,.35)}
+.event{--bg:#ffffff;--fg:#0a0a0a;--ac:#b8924a;--mute:rgba(0,0,0,.6);--line:rgba(0,0,0,.14)}
+.cyb #v,.cyb{} 
+.grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:36px 36px;opacity:.35}
+.event .grid{display:none}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:44px;opacity:0}
+.A{font-family:Anton;text-transform:uppercase;line-height:.92}
+.I{font-family:'Instrument Serif';font-style:italic;text-transform:none;font-weight:400}
+.mono{font-family:'JetBrains Mono',monospace}
+.ac{color:var(--ac)}
+.kicker{font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;display:flex;gap:10px;align-items:center}
+.kicker i{width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.watch{position:relative;width:300px;height:300px;align-self:center}
+.watch svg{position:absolute;inset:0}
+.watch .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
+.watch .c b{font-family:Anton;font-weight:400;font-size:96px;line-height:1}
+.watch .c span{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.rub{font-family:Anton;text-transform:uppercase;font-size:88px;line-height:.92;text-align:center}
+.rub em{font-family:'Instrument Serif';font-style:italic;text-transform:none;font-weight:400;color:var(--ac)}
+.cyb .rub em{font-family:'JetBrains Mono',monospace;font-style:normal;font-weight:700;letter-spacing:-.04em}
+.digi .rub em{font-family:'JetBrains Mono',monospace;font-style:normal;font-weight:700;letter-spacing:-.04em}
+.tagline{text-align:center;font-size:20px;color:var(--mute);line-height:1.4}
+.chk{display:grid;gap:18px;margin-top:26px}
+.chk div{display:flex;gap:16px;align-items:flex-start;font-size:23px;line-height:1.3}
+.chk div b{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid var(--ac);display:grid;place-items:center;color:var(--ac);font-size:18px}
+.soc{display:flex;gap:14px;justify-content:center}
+.soc div{display:grid;justify-items:center;gap:8px;width:124px;padding:18px 0 14px;border:1px solid var(--line);border-radius:18px}
+.soc svg{width:44px;height:44px}.soc span{font-size:15px;font-weight:600;color:var(--ac)}
+.cyb .soc span{font-family:'JetBrains Mono',monospace}
+.cover-title{font-family:Anton;text-transform:uppercase;font-size:86px;line-height:.95}
+.cover-title em{font-family:'Instrument Serif';font-style:italic;text-transform:none;font-weight:400;color:var(--ac)}
+.badge{align-self:flex-start;border:1.5px solid var(--fg);border-radius:99px;padding:10px 20px;font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.logo{height:110px;align-self:center}
+</style></head><body><div id="v">
+<div class="grid"></div>
+<!-- INTRO -->
+<div class="s" id="i1" style="gap:30px;align-items:stretch">
+  <span class="kicker" style="justify-content:center"><i></i>La Min'Exodus</span>
+  <div class="watch"><svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="138" fill="none" stroke="var(--line)" stroke-width="3"/><circle id="arc" cx="150" cy="150" r="138" fill="none" stroke="var(--ac)" stroke-width="6" stroke-linecap="round" stroke-dasharray="867" stroke-dashoffset="867" transform="rotate(-90 150 150)"/><circle id="dot" cx="150" cy="12" r="9" fill="var(--ac)"/></svg>
+   <div class="c"><b id="sec">1:00</b><span>minute</span></div></div>
+  <div class="rub" id="rub"></div>
+  <p class="tagline" id="tag"></p>
+</div>
+<!-- OUTRO A -->
+<div class="s" id="o1" style="gap:10px">
+  <span class="kicker" id="okick"><i></i></span>
+  <div class="A" style="font-size:66px" id="otitle"></div>
+  <div class="chk" id="chk"></div>
+  <div class="A" style="font-size:52px;margin-top:30px" id="punch"></div>
+</div>
+<!-- OUTRO B -->
+<div class="s" id="o2" style="align-items:center;text-align:center;gap:24px">
+  <img class="logo" id="logo2">
+  <div class="A" style="font-size:84px">Suivez-<span class="I ac" style="font-size:1.1em">nous</span></div>
+  <div class="soc">
+   <div><svg viewBox="0 0 24 24"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3Z" fill="currentColor"/></svg><span>TikTok</span></div>
+   <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg><span>Instagram</span></div>
+   <div><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21Z" fill="currentColor"/></svg><span>Facebook</span></div>
+  </div>
+  <span style="font-size:18px;font-weight:600;display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:4px"><path d="M16.5 3c.4 2.2 1.8 3.7 4 4v3.1c-1.5 0-2.9-.4-4-1.2v6.4a5.7 5.7 0 1 1-5.7-5.7c.3 0 .6 0 .9.1v3.2a2.6 2.6 0 1 0 1.8 2.4V3Z" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@ExodusEA__</span>
+  <span style="font-size:18px;font-weight:600;display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21Z" fill="currentColor"/></svg>Exodus Events Agency</span>
+  <p style="font-size:20px;color:var(--mute);line-height:1.4;max-width:420px">Une minute de conseils chaque semaine avec <b style="color:var(--fg)">La Min'Exodus</b>.</p>
+  <span class="ac" style="font-size:22px;font-weight:700;display:inline-flex;align-items:center"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg>exoduseagency.ca</span>
+  <span style="font-size:19px;font-weight:600">contact@exoduseagency.ca</span>
+</div>
+<!-- COUVERTURE -->
+<div class="s" id="cv" style="gap:26px;justify-content:space-between;padding:70px 48px">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span class="kicker"><i></i>La Min'Exodus</span><span class="mono" style="font-size:15px;color:var(--mute)">1:00</span></div>
+  <div style="display:grid;gap:22px"><span class="badge" id="cbadge"></span><div class="cover-title" id="ctitle"></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:end"><div class="rub" style="font-size:44px;text-align:left" id="crub"></div><img class="logo" style="height:90px" id="clogo"></div>
+</div>
+</div>
+<script>
+const P=new URLSearchParams(location.search), MODE=P.get('mode'), R=P.get('rub');
+document.documentElement.className=R;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)); const ease=x=>1-Math.pow(1-cl(x),3);
+const io=(t,a,b,fi=.35,fo=.35)=>cl(Math.min((t-a)/fi,(b-t)/fo));
+const D={
+ digi:{rub:"La Min'<em>Digi</em>",tag:"1 minute pour comprendre le numérique.",kick:"Chez Exodus Digital",title:"Votre projet<br>numérique,<br><span class='I ac' style='font-size:1.1em'>sans stress.</span>",
+   chk:["Sites web &amp; applications web","Installation &amp; configuration de systèmes","Accompagnement étape par étape"],punch:"On construit avec vous, <span class='I ac' style='font-size:1.1em'>pas à votre place.</span>",
+   badge:"Le savais-tu ?",ctitle:"Ton site<br>est-il <em>vraiment</em><br>mobile ?"},
+ cyb:{rub:"La Min'<em>Cyb</em>",tag:"1 minute pour te protéger en ligne.",kick:"Chez Exodus · ME-IT",title:"Votre équipe,<br>première ligne<br><span class='I ac' style='font-size:1.1em'>de défense.</span>",
+   chk:["Formations en cybersécurité pour les PME","Conférences pour écoles &amp; entreprises","Des réflexes simples, sans jargon"],punch:"Mieux vaut prévenir <span class='I ac' style='font-size:1.1em'>que réparer.</span>",
+   badge:"Le savais-tu ?",ctitle:"Un seul clic<br>peut <em>tout</em><br>ouvrir."},
+ event:{rub:"La Min'<em>Event</em>",tag:"1 minute pour réussir ton événement.",kick:"Chez Exodus, on planifie à l'avance",title:"Votre événement,<br><span class='I ac' style='font-size:1.1em'>étape par étape.</span>",
+   chk:["Un planner personnalisé","Une timeline cohérente &amp; des échéances adaptées","La coordination entre les équipes","Un accompagnement sans vous brusquer"],punch:"On ne fait pas tout <span class='I ac' style='font-size:1.1em'>à la dernière minute !</span>",
+   badge:"Mariage",ctitle:"Quand<br>commencer<br>à <em>organiser ?</em>"}
+}[R];
+const LOGO=(R==='cyb')?'monogramme-blanc.png':'monogramme-noir.png';
+$('rub').innerHTML=D.rub; $('tag').textContent=D.tag; $('okick').innerHTML='<i></i>'+D.kick; $('otitle').innerHTML=D.title;
+$('chk').innerHTML=D.chk.map(c=>`<div><b>✓</b><span>${c}</span></div>`).join(''); $('punch').innerHTML=D.punch;
+$('logo2').src=LOGO; $('clogo').src=LOGO; $('cbadge').textContent=D.badge; $('ctitle').innerHTML=D.ctitle; $('crub').innerHTML=D.rub;
+window.DUR = MODE==='intro'?4.5 : MODE==='outro'?(R==='event'?11:10) : 0;
+window.render=function(t){
+ if(MODE==='cover'){ $('cv').style.opacity=1; return; }
+ if(MODE==='intro'){
+  $('i1').style.opacity=io(t,0,4.5,.3,.45);
+  const p=ease(t/3.2), off=867*(1-p); $('arc').setAttribute('stroke-dashoffset',off);
+  const a=-Math.PI/2+p*2*Math.PI; $('dot').setAttribute('cx',150+138*Math.cos(a)); $('dot').setAttribute('cy',150+138*Math.sin(a));
+  const s=Math.round(60*(1-cl(t/3.2))); $('sec').textContent=s===0?'1:00':'0:'+String(s).padStart(2,'0');
+  if(t>3.2) $('sec').textContent='1:00';
+  const e=ease((t-1)/.6); $('rub').style.opacity=e; $('rub').style.transform=`translateY(${(1-e)*40}px) scale(${.9+e*.1})`;
+  const e2=ease((t-1.5)/.6); $('tag').style.opacity=e2;
+  return; }
+ const B=window.DUR-4.2;
+ $('o1').style.opacity=io(t,0,B,.3,.4);
+ const e0=ease(t/.6); $('otitle').style.transform=`translateY(${(1-e0)*40}px)`; $('otitle').style.opacity=e0; $('okick').style.opacity=e0;
+ [...$('chk').children].forEach((d,i)=>{const e=ease((t-.8-i*.55)/.45); d.style.opacity=e; d.style.transform=`translateX(${(1-e)*-60}px)`;});
+ const ep=ease((t-(1.2+D.chk.length*.55))/.6); $('punch').style.opacity=ep; $('punch').style.transform=`scale(${.92+ep*.08})`;
+ $('o2').style.opacity=cl((t-B)/.4);
+ document.querySelectorAll('.soc div').forEach((d,i)=>{const e=ease((t-B-.2-i*.18)/.5); d.style.opacity=e; d.style.transform=`translateY(${(1-e)*40}px)`});
+};
+window.render(0);
+</script></body></html>
