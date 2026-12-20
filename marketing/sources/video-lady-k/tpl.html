@@ -1,0 +1,201 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter+Tight:wght@500;700;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@600;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden}
+#v{position:relative;width:540px;height:960px;overflow:hidden;font-family:'Inter Tight';color:#161616;background:#f3f0e8}
+#bg2{position:absolute;inset:0;background:#161616;opacity:0}
+#dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.07) 1px,transparent 1.2px);background-size:9px 9px}
+.abs{position:absolute}
+#logo{left:70px;top:330px;width:400px;transform-origin:center}
+#bubble{position:absolute;left:26px;right:26px;top:58px;min-height:150px;background:#fff;border:3px solid #161616;border-radius:28px;padding:22px 26px;box-shadow:6px 7px 0 #161616;transform-origin:20% 100%;z-index:20}
+#bubble:after{content:"";position:absolute;left:92px;bottom:-30px;width:34px;height:34px;background:#fff;border-right:3px solid #161616;border-bottom:3px solid #161616;transform:skewX(25deg) rotate(45deg) translateY(-14px)}
+#btxt{font-size:30px;font-weight:900;line-height:1.12;letter-spacing:-.02em}
+#btxt em{font-family:'Instrument Serif';font-style:italic;font-weight:400;background:linear-gradient(transparent 62%,#d4ff3d 62%,#d4ff3d 92%,transparent 92%);font-size:1.08em}
+#who{position:absolute;top:-17px;left:22px;background:#1fa760;color:#fff;font-family:'Caveat';font-weight:700;font-size:25px;padding:0 14px;border-radius:99px;transform:rotate(-3deg)}
+#char{left:-6px;top:448px;width:300px;height:560px;transform-origin:150px 560px;z-index:10}
+.card{position:absolute;left:276px;top:290px;width:248px;transform-origin:center;z-index:12}
+.ttl{font-family:'JetBrains Mono';font-weight:700;font-size:14px;color:#1fa760;letter-spacing:.04em}
+.big{font-weight:900;font-size:31px;line-height:.98;letter-spacing:-.03em;margin:4px 0 12px}
+.big em{font-family:'Instrument Serif';font-style:italic;font-weight:400}
+.phone{width:196px;height:390px;border-radius:30px;background:#111;padding:8px;box-shadow:0 24px 40px rgba(0,0,0,.25);position:relative;overflow:hidden;margin-left:20px}
+.phone .scr{position:absolute;inset:8px;border-radius:23px;overflow:hidden;background:#fff}
+.phone .scr img{position:absolute;left:0;top:0;width:100%}
+.phone .notch{position:absolute;left:50%;top:14px;width:60px;height:16px;border-radius:9px;background:#111;transform:translateX(-50%);z-index:3}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:8px;background:#161616;color:#fff;font-weight:700;font-size:15px;padding:8px 14px 8px 8px;border-radius:99px;white-space:nowrap;transform-origin:center;z-index:14}
+.chip i{width:26px;height:26px;border-radius:50%;background:#d4ff3d;color:#161616;display:grid;place-items:center}
+.stk{position:absolute;background:#d4ff3d;border:2px solid #161616;border-radius:99px;font-weight:900;font-size:17px;padding:7px 15px;box-shadow:3px 3px 0 #161616;z-index:15;white-space:nowrap}
+.ticket{position:absolute;left:300px;top:560px;width:220px;background:#fff;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.25);padding:14px;z-index:16;display:flex;gap:12px;align-items:center}
+.ticket b{display:block;font-size:16px}.ticket small{font-size:12px;color:#666}
+#qr{width:78px;height:78px;position:relative;overflow:hidden;flex:none}
+#scan{position:absolute;left:-4px;right:-4px;height:4px;background:#1fa760;box-shadow:0 0 12px #3ddc84}
+#ok{position:absolute;right:-12px;top:-16px;background:#1fa760;color:#fff;font-weight:900;font-size:16px;padding:6px 12px;border-radius:99px;display:flex;gap:6px;align-items:center;transform:rotate(6deg)}
+#shield{left:300px;top:330px;width:210px;height:240px;z-index:12}
+.alert{position:absolute;background:#fff;border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.35);z-index:14;white-space:nowrap}
+#lap{left:282px;top:360px;width:240px;z-index:12}
+.lscr{width:220px;height:140px;margin:0 auto;background:#161616;border:8px solid #2a2a2a;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff}
+.lbase{width:240px;height:14px;background:#cfcac0;border-radius:0 0 12px 12px;box-shadow:0 14px 24px rgba(0,0,0,.2)}
+.bar{width:150px;height:12px;border-radius:99px;background:#333;overflow:hidden}.bar i{display:block;height:100%;background:#3ddc84;width:0}
+#pct{font-family:'JetBrains Mono';font-size:14px}
+.word{position:absolute;font-weight:900;font-size:23px;padding:9px 18px;border-radius:99px;border:2.5px solid #161616;background:#fff;box-shadow:3px 4px 0 #161616;white-space:nowrap;z-index:12}
+#end{position:absolute;inset:0;z-index:13}
+.crd{position:absolute;left:250px;top:420px;width:276px;background:#f3f0e8;border-radius:14px;padding:12px 18px;transform:rotate(3deg);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.crd div{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;padding:10px 0;border-bottom:1.5px dashed #cfc7b4}.crd div:last-child{border:0}.crd svg{color:#1fa760;flex:none}
+.sig{position:absolute;right:20px;top:640px;text-align:right;color:#fff;transform:rotate(-4deg)}
+.sig span{display:block;font-family:'Instrument Serif';font-style:italic;font-size:24px;color:rgba(255,255,255,.85)}
+.sig b{display:block;font-family:'Caveat';font-size:46px;color:#3ddc84;line-height:1;border-bottom:3px solid #3ddc84}
+.slog{position:absolute;right:22px;top:770px;font-family:'Caveat';font-size:26px;color:#d4ff3d;font-weight:700}
+#conf{position:absolute;inset:0;z-index:30;pointer-events:none}
+.wm{position:absolute;right:18px;bottom:16px;font-family:'JetBrains Mono';font-size:12px;color:#999;z-index:5}
+</style></head><body><div id="v">
+<div id="bg2"></div><div id="dots"></div>
+<img id="logo" class="abs" src="{{LG}}03-logo-blanc-transparent.png">
+<div class="wm" id="wm">exoduseagency.ca</div>
+
+<!-- 1 web -->
+<div class="card" id="c1"><div class="ttl">01 · SERVICE</div><div class="big">Sites web <em>&amp; applis.</em></div>
+<div class="phone"><div class="notch"></div><div class="scr"><img id="w1" src="{{S}}mode.png"><img id="w2" src="{{S}}acad.png"><img id="w3" src="{{S}}oly.png"></div></div></div>
+<div class="chip" id="k1" style="left:300px;top:760px"><i>{{ic:code:16}}</i>Sur mesure</div>
+<div class="chip" id="k2" style="left:286px;top:808px"><i>{{ic:globe:16}}</i>Domaine &amp; hébergement</div>
+<div class="stk" id="t1" style="left:430px;top:380px;transform:rotate(8deg)">&lt;/&gt;</div>
+
+<!-- 2 events -->
+<div class="card" id="c2"><div class="ttl">02 · SERVICE</div><div class="big">Événements <em>numériques.</em></div>
+<div class="phone"><div class="notch"></div><div class="scr"><img src="{{S}}wed.png"></div></div></div>
+<div class="ticket" id="tk"><div id="qr"><svg id="qrs" viewBox="0 0 21 21" width="78" height="78"></svg><div id="scan"></div></div><div><small>Billet · Gala</small><b>Table 4</b><small>Adulte</small></div><div id="ok">{{ic:check:14}}Valide</div></div>
+<div class="chip" id="k3" style="left:290px;top:772px"><i>{{ic:heart:16}}</i>Mariage &amp; RSVP</div>
+<div class="chip" id="k4" style="left:330px;top:820px"><i>{{ic:ticket:16}}</i>Billets QR code</div>
+
+<!-- 3 cyber -->
+<div class="card" id="c3" style="top:280px"><div class="ttl" style="color:#3ddc84">03 · SERVICE</div><div class="big" style="color:#fff">Cyber<em>sécurité.</em></div></div>
+<svg id="shield" class="abs" viewBox="0 0 24 24" fill="none" stroke="#3ddc84" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path id="shp" d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z" stroke-dasharray="60" stroke-dashoffset="60" fill="rgba(61,220,132,.08)"/><path id="shc" d="M8.5 12.2l2.4 2.4 4.8-5" stroke-width="1.8" stroke-dasharray="12" stroke-dashoffset="12"/></svg>
+<div class="alert" id="a1" style="left:290px;top:600px"><span style="color:#e5484d">{{ic:mail:18}}</span>Courriel suspect… <b style="color:#1fa760">bloqué</b></div>
+<div class="chip" id="k5" style="left:300px;top:665px;background:#3ddc84;color:#0b1a10"><i style="background:#161616;color:#3ddc84">{{ic:cap:16}}</i>Formations</div>
+<div class="chip" id="k6" style="left:330px;top:713px;background:#3ddc84;color:#0b1a10"><i style="background:#161616;color:#3ddc84">{{ic:phone:16}}</i>Conférences</div>
+<div class="stk" id="t3" style="left:300px;top:770px;transform:rotate(-4deg)">sans jargon !</div>
+
+<!-- 4 os -->
+<div class="card" id="c4" style="top:280px"><div class="ttl">04 · SERVICE</div><div class="big">Ordis <em>prêts à l'emploi.</em></div></div>
+<div id="lap" class="abs"><div class="lscr"><div id="pct">Installation… 0 %</div><div class="bar"><i id="pb"></i></div></div><div class="lbase"></div></div>
+<div class="chip" id="k7" style="left:290px;top:560px"><i>{{ic:laptop:16}}</i>Windows</div>
+<div class="chip" id="k8" style="left:400px;top:608px"><i>{{ic:laptop:16}}</i>macOS</div>
+<div class="chip" id="k9" style="left:310px;top:656px"><i>{{ic:laptop:16}}</i>Linux</div>
+<div class="stk" id="t4" style="left:340px;top:720px;transform:rotate(5deg)">prêt à travailler</div>
+
+<!-- 5 pour qui -->
+<div id="words"></div>
+
+<!-- 6 end -->
+<div id="end"><div class="crd"><div>{{ic:globe:20}}exoduseagency.ca</div><div>{{ic:mail:20}}contact@exoduseagency.ca</div><div>{{ic:insta:20}}@ExodusEA__</div></div>
+<div class="sig"><span>Exodus Events Agency</span><b>by Lady K</b></div><div class="slog">De la genèse à l'exaucement.</div></div>
+
+<div id="bubble"><div id="who">Lady K</div><div id="btxt"></div></div>
+
+<svg id="char" class="abs" viewBox="0 0 300 560">
+ <g id="body">
+  <g id="armL" transform="translate(84 262)"><line x1="0" y1="0" x2="0" y2="92" stroke="#1fa760" stroke-width="32" stroke-linecap="round"/><g id="foreL" transform="translate(0 92)"><line x1="0" y1="0" x2="0" y2="80" stroke="#9a6136" stroke-width="24" stroke-linecap="round"/><circle cx="0" cy="88" r="17" fill="#9a6136"/></g></g>
+  <g id="armR" transform="translate(216 262)"><line x1="0" y1="0" x2="0" y2="92" stroke="#1fa760" stroke-width="32" stroke-linecap="round"/><g id="foreR" transform="translate(0 92)"><line x1="0" y1="0" x2="0" y2="80" stroke="#9a6136" stroke-width="24" stroke-linecap="round"/><circle cx="0" cy="88" r="17" fill="#9a6136"/></g></g>
+  <path d="M70 280 Q70 236 120 232 L180 232 Q230 236 230 280 L246 560 L54 560 Z" fill="#1fa760"/>
+  <path d="M126 232 L150 268 L174 232 Z" fill="#9a6136"/>
+  <path d="M118 238 Q150 290 182 238" fill="none" stroke="#d4ff3d" stroke-width="4"/>
+  <circle cx="150" cy="276" r="6" fill="#d4ff3d"/>
+  <text x="150" y="380" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="54" fill="rgba(255,255,255,.9)">E</text>
+  <rect x="134" y="186" width="32" height="54" rx="12" fill="#8a5530"/>
+  <g id="head">
+   <circle cx="150" cy="40" r="50" fill="#23160f"/><circle cx="112" cy="56" r="30" fill="#23160f"/><circle cx="188" cy="56" r="30" fill="#23160f"/><circle cx="130" cy="20" r="26" fill="#23160f"/><circle cx="172" cy="22" r="26" fill="#23160f"/>
+   <circle cx="150" cy="30" r="10" fill="none" stroke="#d4ff3d" stroke-width="0"/>
+   <ellipse cx="94" cy="142" rx="11" ry="14" fill="#9a6136"/><ellipse cx="206" cy="142" rx="11" ry="14" fill="#9a6136"/>
+   <circle cx="92" cy="166" r="12" fill="none" stroke="#e2b13c" stroke-width="3.5"/><circle cx="208" cy="166" r="12" fill="none" stroke="#e2b13c" stroke-width="3.5"/>
+   <ellipse cx="150" cy="138" rx="58" ry="66" fill="#9a6136"/>
+   <path d="M92 118 Q96 72 150 70 Q204 72 208 118 Q186 92 150 96 Q118 96 92 118Z" fill="#23160f"/>
+   <circle cx="118" cy="162" r="11" fill="#e0716a" opacity=".35"/><circle cx="182" cy="162" r="11" fill="#e0716a" opacity=".35"/>
+   <path id="browL" d="M114 114 Q127 107 140 113" stroke="#23160f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+   <path id="browR" d="M160 113 Q173 107 186 114" stroke="#23160f" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+   <g id="eyes"><g id="eyeL" transform="translate(128 136)"><ellipse rx="9.5" ry="11.5" fill="#fff"/><circle cx="1.5" cy="1" r="6" fill="#1a1a1a"/><circle cx="3.5" cy="-2" r="2" fill="#fff"/></g>
+   <g id="eyeR" transform="translate(172 136)"><ellipse rx="9.5" ry="11.5" fill="#fff"/><circle cx="1.5" cy="1" r="6" fill="#1a1a1a"/><circle cx="3.5" cy="-2" r="2" fill="#fff"/></g></g>
+   <path d="M148 146 Q144 158 150 160" stroke="#6e4222" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <g transform="translate(150 178)"><path id="mouth" d="M-16 0 Q0 12 16 0" fill="#5a1f1a" stroke="#5a1f1a" stroke-width="3" stroke-linejoin="round"/><path id="teeth" d="" fill="#fff"/></g>
+  </g>
+ </g>
+</svg>
+<canvas id="conf" width="540" height="960"></canvas>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const ob=x=>{x=cl(x);const c1=2.2,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const pg=(t,a,d)=>cl((t-a)/d);
+function pop(el,t,a,b,base=''){const s=ob(pg(t,a,.45))*(1-io(pg(t,b,.3)));el.style.opacity=s>0.01?Math.min(1,s*1.5):0;el.style.transform=base+' scale('+Math.max(0,s)+')';}
+function slide(el,t,a,b,dx,base=''){const k=io(pg(t,a,.5)),o=io(pg(t,b,.3));el.style.opacity=k*(1-o);el.style.transform=base+` translateX(${(1-k)*dx}px)`;}
+// QR
+(function(){let s=7,h='';const r=()=>{s=(s*9301+49297)%233280;return s/233280};const f=(x,y)=>{h+=`<rect x="${x}" y="${y}" width="7" height="7" fill="#161616"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#161616"/>`};
+for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(r()>.5)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#161616"/>`}
+f(0,0);f(14,0);f(0,14);$('qrs').innerHTML=h})();
+// lines: [start,end,html]
+const L=[[0.9,3.6,"Coucou ! Moi, c'est <em>Lady K.</em>"],[3.6,6.6,"Et voici ce qu'on fait chez <em>Exodus Events Agency</em>…"],
+[6.6,11.0,"Des sites web et des applis <em>sur mesure.</em> Jamais copiés-collés !"],
+[11.0,15.6,"Un mariage, un gala ? Site, RSVP et <em>billets QR code.</em>"],
+[15.6,20.0,"On forme vos équipes contre les <em>arnaques en ligne.</em>"],
+[20.0,24.0,"On installe et on configure <em>vos ordinateurs.</em>"],
+[24.0,27.6,"Pour qui ? <em>Pour vous</em>, tout simplement !"],
+[27.6,32.0,"On en parle ? <em>Lien en bio !</em>"]];
+const CPS=26;
+function strip(h){return h.replace(/<[^>]+>/g,'')}
+function typed(h,n){let o='',c=0,i=0;while(i<h.length&&c<n){if(h[i]=='<'){const j=h.indexOf('>',i);o+=h.slice(i,j+1);i=j+1;continue}o+=h[i];i++;c++}if(o.includes('<em>')&&!o.slice(o.lastIndexOf('<em>')).includes('</em>'))o+='</em>';return o}
+const hash=n=>{n=Math.sin(n*127.1)*43758.5;return n-Math.floor(n)};
+// arm keyframes [t, shoulderL, elbowL, shoulderR, elbowR]
+const K=[[0,10,-10,-10,10],[1.0,10,-10,-10,10],[1.3,150,-40,-10,10],[3.4,150,-40,-10,10],[3.8,30,-60,-30,60],
+[6.4,30,-60,-30,60],[6.9,10,-10,-125,-10],[10.6,10,-10,-125,-10],[11.1,30,-70,-145,20],[15.2,30,-70,-145,20],
+[15.8,40,-110,-40,110],[19.6,40,-110,-40,110],[20.2,10,-10,-110,-30],[23.6,10,-10,-110,-30],[24.1,150,10,-150,-10],[27.2,150,10,-150,-10],[27.8,10,-10,-150,-40],[32,10,-10,-150,-40]];
+function arms(t){let a=K[0],b=K[K.length-1];for(let i=0;i<K.length-1;i++){if(t>=K[i][0]&&t<=K[i+1][0]){a=K[i];b=K[i+1];break}}const k=io((t-a[0])/Math.max(.001,b[0]-a[0]));const v=a.map((x,i)=>x+(b[i]-x)*k);
+ let wL=0,wR=0; if(t>1.3&&t<3.4) wL=Math.sin(t*14)*22; if(t>27.8) wR=Math.sin(t*12)*22; if(t>24.1&&t<27.2){wL=Math.sin(t*8)*10;wR=-Math.sin(t*8)*10}
+ $('armL').setAttribute('transform',`translate(84 262) rotate(${v[1]})`);$('foreL').setAttribute('transform',`translate(0 92) rotate(${v[2]+wL})`);
+ $('armR').setAttribute('transform',`translate(216 262) rotate(${v[3]})`);$('foreR').setAttribute('transform',`translate(0 92) rotate(${v[4]+wR})`);}
+const MO=["M-16 0 Q0 12 16 0","M-13 -2 Q0 -4 13 -2 Q0 12 -13 -2Z","M-14 -3 Q0 -6 14 -3 Q0 20 -14 -3Z","M-9 -3 Q0 -6 9 -3 Q0 15 -9 -3Z","M-18 -3 Q0 -6 18 -3 Q0 22 -18 -3Z"];
+const words=['Entreprises','Écoles','Restaurants','Associations','Églises','Particuliers','Événements','Boutiques'];
+const WP=[[285,300,-4],[370,360,5],[280,420,3],[330,480,-5],[290,545,4],[340,605,-3],[285,665,5],[350,725,-4]];
+$('words').innerHTML=words.map((w,i)=>`<div class="word" id="wd${i}" style="left:${WP[i][0]}px;top:${WP[i][1]}px">${w}</div>`).join('');
+const cv=$('conf'),cx=cv.getContext('2d');const CF=[...Array(90)].map((_,i)=>({x:hash(i+1)*540,v:120+hash(i+7)*260,s:4+hash(i+3)*7,c:['#d4ff3d','#3ddc84','#fff','#1fa760','#e2b13c'][i%5],r:hash(i+9)*6,w:hash(i+11)*4}));
+window.render=function(t){
+ // background
+ const dark=Math.max(io(pg(t,0,0.01))*(1-io(pg(t,0.9,.5))), io(pg(t,15.3,.4))*(1-io(pg(t,19.8,.4))), io(pg(t,27.3,.5)));
+ $('bg2').style.opacity=dark;$('dots').style.opacity=1-dark*.85;$('wm').style.opacity=(t>4&&t<27)?1:0;
+ // logo intro
+ const lg=ob(pg(t,0.1,.7))*(1-io(pg(t,1.0,.4)));$('logo').style.opacity=lg;$('logo').style.transform=`scale(${.6+.4*lg}) rotate(${(1-lg)*-6}deg)`;
+ // char entrance
+ const ce=ob(pg(t,0.9,.6)); const bob=Math.sin(t*5.2)*4; const lean=(t>6.6&&t<24)?3:0;
+ $('char').style.transform=`translateY(${(1-ce)*520+bob}px) rotate(${Math.sin(t*2.6)*1.5+lean*io(pg(t,6.6,.5))}deg)`;
+ arms(t);
+ // head
+ let tilt=Math.sin(t*3.1)*3; $('head').setAttribute('transform',`rotate(${tilt} 150 190)`);
+ // blink
+ const bp=(t%3.7); const bl=bp<.12?0.1:1; $('eyeL').setAttribute('transform',`translate(128 136) scale(1 ${bl})`);$('eyeR').setAttribute('transform',`translate(172 136) scale(1 ${bl})`);
+ const look=(t>6.6&&t<24)?2.5:0; $('eyes').setAttribute('transform',`translate(${look} 0)`);
+ // talk
+ let cur=null;for(const l of L) if(t>=l[0]&&t<l[1]) cur=l;
+ if(cur){const n=(t-cur[0])*CPS; const len=strip(cur[2]).length; $('btxt').innerHTML=typed(cur[2],n);
+   const talking=n<len+4; const m=talking?MO[1+Math.floor(hash(Math.floor(t*11))*4)]:"M-18 -2 Q0 -4 18 -2 Q0 16 -18 -2Z"; $('mouth').setAttribute('d',m);
+   const bs=ob(pg(t,cur[0],.35)); $('bubble').style.transform=`scale(${.85+.15*bs}) rotate(${(1-bs)*-3}deg)`; $('bubble').style.opacity=t<0.9?0:1;
+   const br=talking?Math.sin(t*9)*2:0; $('browL').setAttribute('transform',`translate(0 ${br})`);$('browR').setAttribute('transform',`translate(0 ${br})`);
+ } else {$('bubble').style.opacity=0;$('mouth').setAttribute('d',MO[0])}
+ // scene 1 web
+ slide($('c1'),t,6.7,10.8,300); pop($('k1'),t,7.6,10.8);pop($('k2'),t,8.0,10.8);pop($('t1'),t,8.4,10.8,'rotate(8deg)');
+ const ws=[$('w1'),$('w2'),$('w3')];const sw=Math.max(0,t-7.2);const pos=io((sw-1.2)/.35)+io((sw-2.5)/.35);ws.forEach((w,i)=>{w.style.transform=`translateX(${(i-pos)*100}%)`;});
+ // scene 2 events
+ slide($('c2'),t,11.1,15.4,300); pop($('tk'),t,12.0,15.4); const sc=pg(t,12.5,1.6); $('scan').style.top=(sc<1? (Math.sin(sc*Math.PI*2)*0.5+0.5)*74:-10)+'px'; $('scan').style.opacity=sc>0&&sc<1?1:0;
+ pop($('ok'),t,14.1,15.4,'rotate(6deg)'); pop($('k3'),t,12.6,15.4);pop($('k4'),t,13.0,15.4);
+ // scene 3 cyber
+ slide($('c3'),t,15.7,19.8,300); const sh=pop($('shield'),t,16.0,19.8); $('shp').setAttribute('stroke-dashoffset',60*(1-io(pg(t,16.1,1.0)))); $('shc').setAttribute('stroke-dashoffset',12*(1-io(pg(t,17.0,.5))));
+ pop($('a1'),t,17.4,19.8);pop($('k5'),t,18.0,19.8);pop($('k6'),t,18.3,19.8);pop($('t3'),t,18.7,19.8,'rotate(-4deg)');
+ // scene 4 os
+ slide($('c4'),t,20.1,23.8,300); pop($('lap'),t,20.4,23.8); const pr=io(pg(t,20.8,2.0)); $('pb').style.width=(pr*100)+'%'; $('pct').textContent=pr<1?`Installation… ${Math.round(pr*100)} %`:'Prêt !';
+ pop($('k7'),t,21.0,23.8);pop($('k8'),t,21.3,23.8);pop($('k9'),t,21.6,23.8);pop($('t4'),t,22.9,23.8,'rotate(5deg)');
+ // scene 5 words
+ words.forEach((w,i)=>pop($('wd'+i),t,24.4+i*.28,27.4,`rotate(${WP[i][2]}deg)`));
+ // end
+ const e=io(pg(t,27.6,.5)); $('end').style.opacity=e; $('end').style.transform=`translateY(${(1-e)*40}px)`;
+ cx.clearRect(0,0,540,960); if(t>28){const tt=t-28; CF.forEach(c=>{const y=-20+c.v*tt; if(y>980)return; cx.save();cx.translate(c.x+Math.sin(tt*3+c.r)*20,y);cx.rotate(tt*c.w);cx.fillStyle=c.c;cx.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);cx.restore();});}
+};
+window.render(0);
+</script></body></html>
