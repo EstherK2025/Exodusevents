@@ -41,12 +41,18 @@ slides=[
  dict(kind='proj',t="Une soirée <em>à annoncer&nbsp;?</em>",s="Compte à rebours, inscriptions, boutique.",p="Page de soirée",img="oly-celeb.png",word="PARTY",bg="#ff3d6e",ink="#fff",a="#ffd23f",b="#2f5bff",icons=[('clock','Compte à rebours'),('party','Inscriptions'),('cart','Boutique')]),
  dict(kind='proj',t="Tu publies <em>un livre&nbsp;?</em>",s="Présentation, commande en ligne, dédicace.",p="Site de livre",img="livre.png",word="LIVRE",bg="#ff8a3d",ink="#1d0f06",a="#fff4d6",b="#2f5bff",icons=[('book','Le livre'),('pen','Dédicace'),('cart','Commande')]),
  dict(kind='proj',t="Tu fêtes <em>tes 25 ans&nbsp;?</em>",s="Une invitation qui te ressemble, avec réponse en ligne.",p="Site d'anniversaire",img="eb.png",word="25 ANS",bg="#00c2c7",ink="#04262a",a="#ff4fb3",b="#ffd23f",icons=[('cake','Le thème'),('heart','Réponse'),('calendar','La soirée')]),
- dict(kind='proj',t="Une surprise <em>pour Junior&nbsp;?</em>",s="Une enveloppe secrète, ouverte avec un mot de passe.",p="Anniversaire surprise",img="junior.png",word="SURPRISE",bg="#7b2cff",ink="#fff",a="#ffd23f",b="#3ddc84",icons=[('gift','Surprise'),('lock','Mot de passe'),('video','Vidéo')]),
+ dict(kind='proj',t="Une surprise <em>pour Junior&nbsp;?</em>",s="Une enveloppe secrète, avec mot de passe.",p="Anniversaire surprise",img="junior.png",word="SURPRISE",bg="#7b2cff",ink="#fff",a="#ffd23f",b="#3ddc84",icons=[('gift','Surprise'),('lock','Mot de passe'),('video','Vidéo')]),
  dict(kind='proj',t="Un défi <em>personnel&nbsp;?</em>",s="Une application de développement personnel, jour après jour.",p="Application web",img="ladyk.png",word="GLOW UP",bg="#ff4fb3",ink="#2a0619",a="#fff",b="#7b2cff",icons=[('target','Objectifs'),('trend','Progrès'),('sun','Chaque jour')]),
  dict(kind='proj',t="Tu formes <em>des élèves&nbsp;?</em>",s="Cours audio, quiz, notes et présences.",p="Plateforme éducative",img="acad.png",word="ACADÉMIE",bg="#3ddc84",ink="#05200f",a="#111",b="#2f5bff",icons=[('cap','Cours'),('headphones','Audio'),('chart','Notes')]),
  dict(kind='proj',t="Apprendre <em>en jouant&nbsp;?</em>",s="Tu choisis un sujet, le jeu crée les questions.",p="Jeu éducatif",img="hello.png",word="QUIZ",bg="#c6ff3d",ink="#141a00",a="#7b2cff",b="#ff3d6e",icons=[('zap','Rapide'),('game','Jeu'),('brain','Mémoire')]),
  dict(kind='soon',t="Et en ce <em>moment…</em>",s="Le site d'une boutique de coiffure. Rendez-vous, services, galerie.",p="En cours",word="COIFFURE",bg="#141414",ink="#fff",a="#ffcf4a",b="#ff4fb3",icons=[('scissors','Coiffure'),('calendar','Rendez-vous'),('sparkle','Galerie')]),
 ]
+import sys
+THEME=sys.argv[1] if len(sys.argv)>1 else 'punch'
+if THEME=='pro':
+    for i,d in enumerate(slides):
+        if i%2==0: d.update(bg='#f4f2ec',ink='#141414',a='#3ddc84',b='#141414')
+        else: d.update(bg='#141414',ink='#ffffff',a='#3ddc84',b='#ffffff')
 N=len(slides)+2
 CSS=open('style.css').read()
 def brand(white): 
@@ -64,25 +70,27 @@ def badges(d):
     pos=['bd1','bd2','bd3']
     return ''.join(f'<div class="badge {pos[i]}"><span class="bi" style="background:{(d["a"] if i!=1 else d["b"])};color:{fg(d["a"] if i!=1 else d["b"])}">{ic(n,38)}</span><b>{l}</b></div>' for i,(n,l) in enumerate(d['icons']))
 html=['<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,700;0,800;0,900;1,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@600&family=Anton&display=swap" rel="stylesheet"><style>'+CSS+'</style></head><body>']
+HB='<div class="blob b1" style="background:#3ddc84"></div><div class="blob b2" style="background:#3ddc84"></div>' if THEME=='pro' else '<div class="blob b1" style="background:#2f5bff"></div><div class="blob b2" style="background:#ff4fb3"></div><div class="blob b3" style="background:#c6ff3d"></div>'
+FB='<div class="blob b1" style="background:#f4f2ec;opacity:.35"></div><div class="blob b2" style="background:#141414;opacity:.9"></div>' if THEME=='pro' else '<div class="blob b1" style="background:#c6ff3d"></div><div class="blob b2" style="background:#2f5bff"></div>'
 # hook
-html.append(f'''<section class="s hook" id="s1" style="--bg:#0e0e10;--ink:#fff;--a:#c6ff3d;--b:#ff4fb3">
-<div class="blob b1" style="background:#2f5bff"></div><div class="blob b2" style="background:#ff4fb3"></div><div class="blob b3" style="background:#c6ff3d"></div>
+html.append(f'''<section class="s hook {"pro-hook" if THEME=="pro" else ""}" id="s1" style="--bg:#0e0e10;--ink:#fff;--a:#c6ff3d;--b:#ff4fb3">
+{HB}
 <div class="dots" style="color:#fff"></div>{brand(True)}
 <div class="hk"><span class="pov">POV</span>
 <h1>je crée des <span class="hl">sites web</span> sur mesure à Moncton<span class="dotdot">…</span></h1>
 <p class="kick">et personne ne le sait encore.</p>
-<div class="chips"><span style="background:#ffd23f">{ic('calendar',30)} Événements</span><span style="background:#ff4fb3;color:#fff">{ic('cake',30)} Anniversaires</span><span style="background:#3ddc84">{ic('cap',30)} Éducation</span><span style="background:#2f5bff;color:#fff">{ic('code',30)} Applications</span></div></div>
+<div class="chips {THEME}"><span style="background:#ffd23f">{ic('calendar',30)} Événements</span><span style="background:#ff4fb3;color:#fff">{ic('cake',30)} Anniversaires</span><span style="background:#3ddc84">{ic('cap',30)} Éducation</span><span style="background:#2f5bff;color:#fff">{ic('code',30)} Applications</span></div></div>
 <div class="swipe"><span>Glisse</span>{ic('arrow',44,2.6)}</div></section>''')
 for i,d in enumerate(slides):
-    n=i+2; white=d['ink']=='#fff'
+    n=i+2; white=d['ink'].lower() in ('#fff','#ffffff')
     if d['kind']=='proj': screen=f'<img src="file://{S}{d["img"]}">'
     else: screen=f'<div class="sk"><span class="skic" style="color:{d["a"]}">{ic("scissors",130,1.6)}</span><span class="skt">Boutique de coiffure</span><i></i><i></i><i class="sh"></i><em>bientôt en ligne</em></div>'
-    html.append(f'''<section class="s" id="s{n}" style="--bg:{d['bg']};--ink:{d['ink']};--a:{d['a']};--b:{d['b']}">
+    html.append(f'''<section class="s {"pro-slide" if THEME=="pro" else ""}" id="s{n}" style="--bg:{d['bg']};--ink:{d['ink']};--a:{d['a']};--b:{d['b']}">
 {deco(d)}<div class="word">{d['word']}</div>{brand(white)}<span class="num">{n:02d}<i>/{N:02d}</i></span>
 <div class="txt"><h1>{d['t']}</h1><p class="sub">{d['s']}</p><span class="pill" style="color:{fg(d['a'])}">{d['p']}</span></div>
 <div class="stage"><div class="phone"><div class="sc">{screen}</div></div>{badges(d)}</div></section>''')
-html.append(f'''<section class="s fin" id="s{N}" style="--bg:#3ddc84;--ink:#06140b;--a:#111;--b:#ff4fb3">
-<div class="blob b1" style="background:#c6ff3d"></div><div class="blob b2" style="background:#2f5bff"></div><div class="dots" style="color:#06140b"></div>
+html.append(f'''<section class="s fin {"pro-fin" if THEME=="pro" else ""}" id="s{N}" style="--bg:#3ddc84;--ink:#06140b;--a:#111;--b:#ff4fb3">
+{FB}<div class="dots" style="color:#06140b"></div>
 {brand(False)}<span class="num">{N:02d}<i>/{N:02d}</i></span>
 <div class="fn"><h1>Ton site,<br><em>sur mesure.</em></h1>
 <ul><li><span>{ic('check',30,3)}</span>Consultation gratuite</li><li><span>{ic('globe',30)}</span>Français et anglais</li><li><span>{ic('phone',30)}</span>Pensé pour le téléphone</li><li><span>{ic('shield',30)}</span>Sécurisé dès le départ</li></ul>
