@@ -46,6 +46,8 @@ html,body{width:540px;height:960px;overflow:hidden}
 .sig b{display:block;font-family:'Caveat';font-size:46px;color:#3ddc84;line-height:1;border-bottom:3px solid #3ddc84}
 .slog{position:absolute;right:22px;top:770px;font-family:'Caveat';font-size:26px;color:#d4ff3d;font-weight:700}
 #conf{position:absolute;inset:0;z-index:30;pointer-events:none}
+#sub{margin-top:12px;padding-top:10px;border-top:2px dashed #d6cfbe;color:#444;font-weight:600;font-size:19px;line-height:1.3;min-height:36px}
+#sub b{background:#161616;color:#d4ff3d;font-family:'JetBrains Mono';font-size:11px;padding:2px 6px;border-radius:5px;margin-right:8px;vertical-align:2px}
 .wm{position:absolute;right:18px;bottom:16px;font-family:'JetBrains Mono';font-size:12px;color:#999;z-index:5}
 </style></head><body><div id="v">
 <div id="bg2"></div><div id="dots"></div>
@@ -89,7 +91,7 @@ html,body{width:540px;height:960px;overflow:hidden}
 <div id="end"><img src="file:///tmp/claude-0/logo/logo-agency-blanc.png" style="position:absolute;left:300px;top:262px;height:140px"><div class="crd"><div>{{ic:globe:20}}exoduseagency.ca</div><div>{{ic:mail:20}}contact@exoduseagency.ca</div><div>{{ic:insta:20}}@ExodusEA__</div></div>
 <div class="sig"><span>Exodus Events Agency</span><b>by Lady K</b></div><div class="slog">De la genèse à l'exaucement.</div></div>
 
-<div id="bubble"><div id="who">Lady K</div><div id="btxt"></div></div>
+<div id="bubble"><div id="who">Lady K</div><div id="btxt"></div><div id="sub"></div></div>
 
 <svg id="char" class="abs" viewBox="0 0 300 560">
  <g id="body">
@@ -199,7 +201,9 @@ window.renderOld=function(t){
 const SY=__SYNC__;window.DUR=SY.DUR;
 const OB=[0,0.9,3.6,6.6,11.0,15.6,20.0,24.0,27.6,32.0];
 function warp(t){const NB=SY.NB;for(let i=0;i<NB.length-1;i++){if(t<NB[i+1]||i==NB.length-2){return OB[i]+(OB[i+1]-OB[i])*Math.min(1,(t-NB[i])/(NB[i+1]-NB[i]))}}return 32}
-window.render=function(t){const tw=warp(t);window.renderOld(tw);
+const EN=[["Hi! I'm Lady K, from Exodus Events Agency!"], ["Got a project, an idea?", "Let me show you what we do."], ["One: websites and apps, custom-made.", "Never copy-paste!"], ["Two: your events, gone digital.", "Weddings, galas, festivals:", "a website, guest RSVPs,", "and QR-code tickets scanned at the door."], ["Three: cybersecurity.", "We train your teams to spot online scams.", "Workshops and talks, no jargon!"], ["Four: your computers.", "Windows, Mac or Linux:", "we install, we set up, and you get to work."], ["Who is it for?", "Businesses, schools, restaurants,", "associations, churches, individuals…", "In short: you!"], ["Let's talk!", "Write to us, the link is in the bio.", "See you soon!"]];
+function subAt(t){const NB=SY.NB;for(let i=0;i<8;i++){const a=NB[i+1],b=(i<7?NB[i+2]:NB[9]-2)-0.35;if(t>=a-0.05&&t<b+0.25){const ch=EN[i],tot=ch.reduce((x,c)=>x+c.length,0);let acc=0;for(const c of ch){acc+=c.length;if(t<a+(b-a)*acc/tot||c===ch[ch.length-1])return c}}}return ''}
+window.render=function(t){const tw=warp(t);window.renderOld(tw);const st=subAt(t);$('sub').innerHTML=st?'<b>EN</b>'+st:'';$('sub').style.visibility=st?'visible':'hidden';
  const e=SY.ENV[Math.min(SY.ENV.length-1,Math.floor(t*30))]||0;
  let m;if(e<0.06)m=(t>SY.NB[1]&&t<SY.NB[9]-2)?"M-16 0 Q0 12 16 0":"M-18 -2 Q0 -4 18 -2 Q0 16 -18 -2Z";else{const lv=Math.min(4,1+Math.floor(e*4));m=MO[lv]}
  $('mouth').setAttribute('d',m);const br=e*-4;$('browL').setAttribute('transform',`translate(0 ${br})`);$('browR').setAttribute('transform',`translate(0 ${br})`);
