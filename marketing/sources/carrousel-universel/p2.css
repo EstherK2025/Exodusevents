@@ -82,3 +82,14 @@ body.ig .hz{--zt2:760px;transform:scale(.72)}
 .postit{box-shadow:0 18px 30px rgba(0,0,0,.14)}
 .stk{font-size:28px;padding:12px 24px;border-width:2px;box-shadow:none;font-weight:700}
 .idx{transform:none}
+
+.brand .m{height:118px}
+body.ig .brand .m{height:96px}
+.top{align-items:flex-start}
+.brand .m{height:160px}
+body.ig .brand .m{height:118px}
+:root{--ht:300px;--zt:600px}
+body.ig{--ht:190px;--zt:440px;--zs:.68}
+.hook .big{top:360px} body.ig .hook .big{top:200px}
+body.ig .fin .hz{top:620px} body.ig .hook .hz{top:720px}
+.fin .hz{top:1000px} body.ig .fin .hz{top:620px}

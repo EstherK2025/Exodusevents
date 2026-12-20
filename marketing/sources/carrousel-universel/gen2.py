@@ -4,7 +4,7 @@ exec(open('/tmp/claude-0/car2/gen.py').read().split("def ic(")[0])
 I['insta']='<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/>'
 def ic(n,sz=28,sw=2.4): return f'<svg viewBox="0 0 24 24" width="{sz}" height="{sz}" fill="none" stroke="currentColor" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{I[n]}</svg>'
 N=14
-def top(i,dark=False): return f'<div class="top"><div class="brand"><img class="m" src="file://{R}/monogramme-blanc.png"><img class="w" src="file://{R}/wordmark-e-header.png"></div><span class="idx">{i:02d} / {N:02d}</span></div>'
+def top(i,dark=False): return f'<div class="top"><div class="brand"><img class="m" src="file:///tmp/claude-0/logo/logo-agency-blanc.png"></div><span class="idx">{i:02d} / {N:02d}</span></div>'
 def pr(img,x,y,w,rot,cap='',z=3,crop=True):
     inner=f'<div class="wrap"><img src="file://{img}"></div>' if crop else f'<img src="file://{img}">'
     c=f'<div class="cap">{cap}</div>' if cap else ''
