@@ -31,7 +31,7 @@ H.append(f'''<section class="s hook" id="s1">{top(1)}<div class="big"><span clas
 <div class="zone hz">{pr(S+'wed.png',60,140,330,-10,z=1)}{pr(S+'mode.png',375,40,330,2,z=2)}{pr(S+'livre.png',690,140,330,9,z=1)}{sparkle(980,-160,50,'#d4ff3d')}{sparkle(40,-60,34,'#ff8ad8')}<div class="sig2" style="left:800px;top:-70px">swipe {ic('arrow',54,3)}</div></div>
 <div class="sig">swipe {ic('arrow',54,3)}</div></section>''')
 # 2 mariage
-slide(2,"projet perso (le plus important) :","Le site de <em>mon mariage.</em>",
+slide(2,"projet perso :","Le site de <em>mon mariage.</em>",
   pr(S+'wed.png',70,110,470,-4,"l'enveloppe à ouvrir")+pr(L+'wed-2.png',610,20,390,5,"le programme",2)
   +note("on touche l'écran,<br>l'enveloppe s'ouvre.<br>oui oui.",590,800,-4)+arrow(470,840,200,False,140),
   [('heart','RSVP'),('calendar','Programme'),('video','Souvenirs')],"prénoms modifiés")
