@@ -7,4 +7,5 @@ html=open('/tmp/claude-0/vid3/tpl.html').read()
 import re
 html=re.sub(r'\{\{ic:(\w+):(\d+)\}\}',lambda m:ic(m.group(1),int(m.group(2))),html)
 html=html.replace('{{S}}','file://'+S).replace('{{LG}}','file://'+LG)
+html=html.replace('__SYNC__',open('/tmp/claude-0/vid3/sync.json').read())
 open('/tmp/claude-0/vid3/promo.html','w').write(html)

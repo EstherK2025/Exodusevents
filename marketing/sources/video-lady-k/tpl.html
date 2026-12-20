@@ -133,11 +133,11 @@ function slide(el,t,a,b,dx,base=''){const k=io(pg(t,a,.5)),o=io(pg(t,b,.3));el.s
 for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(r()>.5)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#161616"/>`}
 f(0,0);f(14,0);f(0,14);$('qrs').innerHTML=h})();
 // lines: [start,end,html]
-const L=[[0.9,3.6,"Coucou ! Moi, c'est <em>Lady K.</em>"],[3.6,6.6,"Et voici ce qu'on fait chez <em>Exodus Events Agency</em>…"],
+const L=[[0.9,3.6,"Coucou ! Moi, c'est <em>Lady K.</em>"],[3.6,6.6,"Un projet, une idée ? <em>Je vous montre !</em>"],
 [6.6,11.0,"Des sites web et des applis <em>sur mesure.</em> Jamais copiés-collés !"],
-[11.0,15.6,"Un mariage, un gala ? Site, RSVP et <em>billets QR code.</em>"],
+[11.0,15.6,"Mariage, gala, festival : site, RSVP et <em>billets QR code.</em>"],
 [15.6,20.0,"On forme vos équipes contre les <em>arnaques en ligne.</em>"],
-[20.0,24.0,"On installe et on configure <em>vos ordinateurs.</em>"],
+[20.0,24.0,"Windows, Mac ou Linux : <em>on installe, vous travaillez.</em>"],
 [24.0,27.6,"Pour qui ? <em>Pour vous</em>, tout simplement !"],
 [27.6,32.0,"On en parle ? <em>Lien en bio !</em>"]];
 const CPS=26;
@@ -157,7 +157,7 @@ const words=['Entreprises','Écoles','Restaurants','Associations','Églises','Pa
 const WP=[[285,300,-4],[370,360,5],[280,420,3],[330,480,-5],[290,545,4],[340,605,-3],[285,665,5],[350,725,-4]];
 $('words').innerHTML=words.map((w,i)=>`<div class="word" id="wd${i}" style="left:${WP[i][0]}px;top:${WP[i][1]}px">${w}</div>`).join('');
 const cv=$('conf'),cx=cv.getContext('2d');const CF=[...Array(90)].map((_,i)=>({x:hash(i+1)*540,v:120+hash(i+7)*260,s:4+hash(i+3)*7,c:['#d4ff3d','#3ddc84','#fff','#1fa760','#e2b13c'][i%5],r:hash(i+9)*6,w:hash(i+11)*4}));
-window.render=function(t){
+window.renderOld=function(t){
  // background
  const dark=Math.max(io(pg(t,0,0.01))*(1-io(pg(t,0.9,.5))), io(pg(t,15.3,.4))*(1-io(pg(t,19.8,.4))), io(pg(t,27.3,.5)));
  $('bg2').style.opacity=dark;$('dots').style.opacity=1-dark*.85;$('wm').style.opacity=(t>4&&t<27)?1:0;
@@ -196,6 +196,15 @@ window.render=function(t){
  // end
  const e=io(pg(t,27.6,.5)); $('end').style.opacity=e; $('end').style.transform=`translateY(${(1-e)*40}px)`;
  cx.clearRect(0,0,540,960); if(t>28){const tt=t-28; CF.forEach(c=>{const y=-20+c.v*tt; if(y>980)return; cx.save();cx.translate(c.x+Math.sin(tt*3+c.r)*20,y);cx.rotate(tt*c.w);cx.fillStyle=c.c;cx.fillRect(-c.s/2,-c.s/4,c.s,c.s/2);cx.restore();});}
+};
+const SY=__SYNC__;window.DUR=SY.DUR;
+const OB=[0,0.9,3.6,6.6,11.0,15.6,20.0,24.0,27.6,32.0];
+function warp(t){const NB=SY.NB;for(let i=0;i<NB.length-1;i++){if(t<NB[i+1]||i==NB.length-2){return OB[i]+(OB[i+1]-OB[i])*Math.min(1,(t-NB[i])/(NB[i+1]-NB[i]))}}return 32}
+window.render=function(t){const tw=warp(t);window.renderOld(tw);
+ const e=SY.ENV[Math.min(SY.ENV.length-1,Math.floor(t*30))]||0;
+ let m;if(e<0.06)m=(t>SY.NB[1]&&t<SY.NB[9]-2)?"M-16 0 Q0 12 16 0":"M-18 -2 Q0 -4 18 -2 Q0 16 -18 -2Z";else{const lv=Math.min(4,1+Math.floor(e*4));m=MO[lv]}
+ $('mouth').setAttribute('d',m);const br=e*-4;$('browL').setAttribute('transform',`translate(0 ${br})`);$('browR').setAttribute('transform',`translate(0 ${br})`);
+ $('head').setAttribute('transform',`rotate(${Math.sin(t*3.1)*3+e*2} 150 190) translate(0 ${-e*2})`);
 };
 window.render(0);
 </script></body></html>
