@@ -56,3 +56,6 @@ body.ig .hz{--zt2:760px;transform:scale(.72)}
 .fin .hz{top:900px} body.ig .fin .hz{top:560px}
 .hook .sig{top:calc(var(--tt) + 0px);display:none}
 .sig2{position:absolute;font-family:'Caveat';font-weight:700;font-size:64px;color:#3ddc84;display:flex;align-items:center;gap:10px;transform:rotate(-5deg)}
+.signa{position:absolute;color:#fff;transform:rotate(-4deg);text-align:right;width:420px}
+.signa span{display:block;font-family:'Instrument Serif';font-style:italic;font-size:44px;color:rgba(255,255,255,.85)}
+.signa b{display:block;font-family:'Caveat';font-weight:700;font-size:84px;color:#3ddc84;line-height:1;border-bottom:4px solid #3ddc84;padding-bottom:6px;margin-top:4px}

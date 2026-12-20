@@ -21,7 +21,7 @@ def checks(items): return ''.join(f'<div class="ck">{ic("check",34,3)}<span>{t}<
 
 H=['<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter+Tight:wght@500;700;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet"><style>'+open(L+'p2.css').read()+'</style></head><body>']
 def slide(n,k,t,zone,ch,small='',cls=''):
-    H.append(f'<section class="s {cls}" id="s{n}">{top(n)}<div class="ttl"><span class="k">{k}</span><h1>{t}</h1></div><div class="zone">{zone}</div>{chips(ch)}<div class="small">{small}</div></section>')
+    H.append(f'<section class="s {cls}" id="s{n}">{top(n)}<div class="ttl"><span class="k">{k}</span><h1>{t}</h1></div><div class="zone">{zone}</div>{chips(ch)}</section>')
 
 # 1 hook
 H.append(f'''<section class="s hook" id="s1">{top(1)}<div class="big"><span class="k">Petite présentation…</span><h1>Je crée des sites web <em>qui vous ressemblent.</em></h1><p>Mariage, événement, livre, boutique, école…<br>Voici quelques-unes de mes réalisations.</p></div>
@@ -96,6 +96,6 @@ slide(13,"Et en ce moment…","Je travaille <em>sur un nouveau site.</em>",
 H.append(f'''<section class="s hook fin" id="s14">{top(14)}<div class="big"><span class="k">Et le vôtre ?</span><h1>Votre site, <em>sur mesure.</em></h1><p>Mariage, événement, boutique, école, projet perso…<br>Parlons-en.</p></div>
 <div class="zone hz">{stamp(90,40,-12,'SUR MESURE','EXODUS DIGITAL','sparkle',300)}
 <div class="card"><div class="row">{ic('globe',40)}<span>exoduseagency.ca</span></div><div class="row">{ic('mail',40)}<span>contact@exoduseagency.ca</span></div><div class="row">{ic('insta',40)}<span>@ExodusEA__</span></div></div>
-{pr(S+'oly.png',60,400,200,-8,z=1)}{pr(S+'eb.png',250,380,200,3,z=2)}{pr(S+'mode.png',440,410,200,9,z=1)}<div class="sig2" style="left:700px;top:520px;font-size:76px">Lien en bio {ic('arrow',60,3)}</div></div></section>''')
+{pr(S+'oly.png',60,400,200,-8,z=1)}{pr(S+'eb.png',250,380,200,3,z=2)}{pr(S+'mode.png',440,410,200,9,z=1)}<div class="sig2" style="left:700px;top:430px;font-size:76px">Lien en bio {ic('arrow',60,3)}</div><div class="signa" style="left:640px;top:560px"><span>Exodus Events Agency</span><b>by Lady K</b></div></div></section>''')
 H.append('</body></html>')
 open(L+'c2.html','w').write('\n'.join(H))
