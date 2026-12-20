@@ -69,3 +69,12 @@ h1 em{font-family:'Instrument Serif';font-weight:400;font-style:italic;letter-sp
 .pro-slide .bi{border-color:#111}
 .pro-slide .star{color:#3ddc84!important}.pro-slide .b1{opacity:.9}
 .pro-fin .cta{box-shadow:8px 8px 0 #fff}.pro-fin .b1{display:none}
+/* écran du téléphone : barre d'état + site + barre d'accueil, sans rognage */
+.phone .sc{display:flex;flex-direction:column}
+.phone .sc .stb{flex:0 0 6.4%;display:flex;align-items:flex-end;justify-content:space-between;padding:0 9% 1.2%;font-weight:700;font-size:calc(var(--pw)*.042)}
+.phone .sc .sti{display:flex;gap:8px;align-items:center}
+.phone .sc .sti svg{height:calc(var(--pw)*.03);width:auto}
+.phone .sc img{flex:0 0 auto;width:100%;height:90%;object-fit:cover;object-position:top}
+.phone .sc .hb{flex:1;display:flex;align-items:center;justify-content:center}
+.phone .sc .hb i{display:block;width:36%;height:5px;border-radius:9px;opacity:.85}
+.phone .sc::before{top:14px;height:30px;width:28%}
