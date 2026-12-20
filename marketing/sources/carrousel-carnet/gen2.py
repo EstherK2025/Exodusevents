@@ -55,9 +55,9 @@ slide(6,"Pour un auteur :","Le site <em>d'un livre.</em>",
   [('book','Le livre'),('cart','Commande'),('pen','Dédicace')])
 # 7 25 ans
 slide(7,"Pour fêter 25 ans :","Une invitation <em>pas comme les autres.</em>",
-  pr(S+'eb.png',540,90,470,4,"l'invitation")+pr(S+'eb2.png',60,30,400,-6,"hier et aujourd'hui",2)
-  +note("Des photos, une histoire,<br>et la réponse en un clic.",40,850,-3,46),
-  [('cake','Anniversaire'),('heart','RSVP'),('sparkle','Photos')],"prénom modifié")
+  pr(S+'eb.png',540,90,470,4,"l'invitation")+pr(S+'eb-rsvp.png',60,30,400,-6,"le dress code",2)
+  +note("Un dress code en couleurs,<br>et la réponse en un clic.",40,850,-3,46),
+  [('cake','Anniversaire'),('heart','RSVP'),('sparkle','Dress code')],"prénom modifié")
 # 8 surprise
 slide(8,"Une surprise d'anniversaire :","Un espace <em>secret.</em>",
   pr(S+'junior2.png',80,90,470,-3,"l'accueil")+pr(S+'junior3.png',610,220,380,6,"le message",2)
