@@ -113,48 +113,17 @@
   }
 })();
 
-/* ── Gen Z : bandes, autocollants, Lady K ──────────────── */
+/* ── Lady K animée : fait coucou et guide vers le contact ── */
 (function () {
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  /* Bandes de mots : défilement continu, accéléré par le défilement de la page */
-  var tracks = $$(".band .track").map(function (t) {
-    t.innerHTML += t.innerHTML; // doublé pour une boucle sans couture
-    return { el: t, x: 0, dir: t.closest(".band").classList.contains("b-ember") ? 1 : -1 };
-  });
-  var lastY = scrollY, boost = 0;
-  function tick() {
-    var dy = Math.abs(scrollY - lastY); lastY = scrollY;
-    boost = boost * 0.9 + Math.min(dy, 80) * 0.1;
-    tracks.forEach(function (t) {
-      var w = t.el.scrollWidth / 2;
-      t.x += t.dir * (0.6 + boost * 0.5);
-      if (t.x <= -w) t.x += w;
-      if (t.x > 0) t.x -= w;
-      t.el.style.transform = "translateX(" + t.x.toFixed(1) + "px)";
-    });
-    requestAnimationFrame(tick);
-  }
-  if (tracks.length && !reduce) requestAnimationFrame(tick);
-
-  /* Autocollants : sautent à l'écran quand on les voit */
-  var stks = $$(".stk");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("pop"); io.unobserve(e.target); } });
-    }, { threshold: 0.6 });
-    stks.forEach(function (s) { io.observe(s); });
-  } else stks.forEach(function (s) { s.classList.add("pop"); });
-
   /* Lady K : fait coucou et guide vers le contact */
   var lk = document.querySelector(".ladyk");
   if (!lk) return;
   var en = document.documentElement.lang.indexOf("en") === 0;
   var bub = lk.querySelector(".bub"), txt = lk.querySelector(".bub span"), cta = lk.querySelector(".bub a");
   var g = function (id) { return document.getElementById("lk-" + id); };
-  var armL = g("armL"), foreL = g("foreL"), eyeL = g("eyeL"), eyeR = g("eyeR"), mouth = g("mouth");
+  var all = g("all"), head = g("head"), armW = g("armW"), foreW = g("foreW"), eyeL = g("eyeL"), eyeR = g("eyeR"), mouth = g("mouth");
   var MSG = {
     hero: en ? "Hi! I'm Lady K. Scroll down, I'll show you around." : "Coucou ! Moi, c'est Lady K. Descendez, je vous fais visiter.",
     vitrine: en ? "Look: every site gets its own colours." : "Regardez : chaque site a ses couleurs.",
@@ -189,16 +158,20 @@
   }, { passive: true });
   lk.querySelector(".fig").addEventListener("click", function () { bub.classList.remove("hide"); var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
   lk.querySelector(".x").addEventListener("click", function () { lk.classList.add("gone"); try { sessionStorage.setItem("ladyk-off", "1"); } catch (e) {} });
-  var MO = ["M-16 0 Q0 12 16 0", "M-13 -2 Q0 -4 13 -2 Q0 12 -13 -2Z", "M-14 -3 Q0 -6 14 -3 Q0 20 -14 -3Z", "M-9 -3 Q0 -6 9 -3 Q0 15 -9 -3Z"];
+  var MO = ["M-12 -2 Q0 -6 12 -2 Q0 11 -12 -2Z", "M-11 -2 Q0 -6 11 -2 Q0 16 -11 -2Z", "M-12 -2 Q0 -6 12 -2 Q0 13 -12 -2Z", "M-9 -2 Q0 -5 9 -2 Q0 14 -9 -2Z"];
   function anim(now) {
     var t = now / 1000;
     var w = 0;
     if (!reduce && now < waveUntil) w = Math.max(0, Math.min(1, (waveUntil - now) / 300, (now - waveUntil + 1800) / 300));
-    armL.setAttribute("transform", "translate(84 262) rotate(" + (w * 155).toFixed(1) + ")");
-    foreL.setAttribute("transform", "translate(0 92) rotate(" + (w * (-30 + Math.sin(t * 14) * 28)).toFixed(1) + ")");
+    armW.setAttribute("transform", "translate(144 160) rotate(" + (w * -128 + (1 - w) * Math.sin(t * 1.6) * 3).toFixed(1) + ")");
+    foreW.setAttribute("transform", "translate(8 58) rotate(" + (w * (-20 + Math.sin(t * 14) * 30)).toFixed(1) + ")");
+    if (!reduce) {
+      all.setAttribute("transform", "rotate(" + (Math.sin(t * 1.6) * 1.2).toFixed(2) + " 110 420)");
+      head.setAttribute("transform", "rotate(" + (Math.sin(t * 1.1) * 3 + w * 5).toFixed(2) + " 111 130)");
+    }
     var bl = (t % 3.7) < 0.12 ? 0.1 : 1;
-    eyeL.setAttribute("transform", "translate(128 136) scale(1 " + bl + ")");
-    eyeR.setAttribute("transform", "translate(172 136) scale(1 " + bl + ")");
+    eyeL.setAttribute("transform", "translate(98 90) scale(1 " + bl + ")");
+    eyeR.setAttribute("transform", "translate(124 90) scale(1 " + bl + ")");
     if (mouth) mouth.setAttribute("d", now < talkUntil ? MO[1 + Math.floor((Math.sin(t * 37) * 0.5 + 0.5) * 2.99)] : MO[0]);
     requestAnimationFrame(anim);
   }
