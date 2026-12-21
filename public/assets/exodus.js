@@ -64,7 +64,7 @@
     var intro = document.createElement("div");
     intro.className = "intro";
     intro.setAttribute("aria-hidden", "true");
-    intro.innerHTML = '<div class="intro-word">' + "EXODUS".split("").map(function (l, i) { return '<span style="--i:' + i + '">' + l + "</span>"; }).join("") +
+    intro.innerHTML = '<div class="intro-word" translate="no">' + "EXODUS".split("").map(function (l, i) { return '<span style="--i:' + i + '">' + l + "</span>"; }).join("") +
       '</div><div class="intro-sub">Events Agency · Est. 2026</div><div class="intro-bar"></div>';
     document.body.appendChild(intro);
     root.style.overflow = "hidden";
