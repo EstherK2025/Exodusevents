@@ -275,9 +275,19 @@ body:has(.cine-hero) .site-header:not(.is-solid) { color: #f6f1ea; }
 .cine { --lime: #d4ff3d; }
 .ladyk { position: fixed; right: max(12px, 2vw); bottom: 0; z-index: 90; display: flex; align-items: flex-end; gap: 6px; pointer-events: none; transform: translateY(110%); transition: transform .8s cubic-bezier(.3, 1.5, .5, 1); }
 .ladyk.on { transform: none; }
-.ladyk .fig { width: clamp(120px, 11vw, 160px); margin-left: -18px; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .45)); background: none; border: 0; padding: 0; }
-.ladyk .fig svg { width: 100%; height: auto; display: block; }
-.ladyk .bub { position: relative; margin-bottom: clamp(170px, 15vw, 220px); max-width: 230px; padding: 12px 16px 13px; border-radius: 18px 18px 4px 18px; background: #fff; color: #0b0908; font-size: 14.5px; line-height: 1.35; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); pointer-events: auto; transform-origin: 100% 100%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; }
+.ladyk { bottom: max(16px, 2vw); align-items: center; }
+.ladyk .fig { position: relative; width: clamp(78px, 6.4vw, 96px); aspect-ratio: 1; flex: none; cursor: pointer; pointer-events: auto; background: none; border: 0; padding: 0; border-radius: 50%; animation: lkflotte 4s ease-in-out infinite; }
+.ladyk .fig img { position: absolute; inset: 4px; width: calc(100% - 8px); height: calc(100% - 8px); border-radius: 50%; object-fit: cover; border: 3px solid #0b0908; }
+.ladyk .fig .lkring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(#ff5a3c, #e2b13c, #c2415b, #ff5a3c); animation: lktourne 6s linear infinite; box-shadow: 0 12px 34px rgba(255, 90, 60, .35); }
+.ladyk .fig .dot { position: absolute; right: 6%; bottom: 6%; width: 16px; height: 16px; border-radius: 50%; background: #3ddc84; border: 3px solid #0b0908; }
+.ladyk .fig .hand { position: absolute; left: -10px; top: -6px; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #0b0908; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0, 0, 0, .35); transform-origin: 70% 80%; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.ladyk .fig .hand svg { width: 18px; height: 18px; }
+.ladyk.talk .fig .hand { opacity: 1; transform: none; animation: lksalut .45s ease-in-out 4 alternate; }
+.ladyk .fig:hover { transform: scale(1.06); }
+@keyframes lktourne { to { transform: rotate(1turn); } }
+@keyframes lkflotte { 50% { translate: 0 -6px; } }
+@keyframes lksalut { from { rotate: -18deg; } to { rotate: 22deg; } }
+.ladyk .bub { position: relative; margin-bottom: clamp(40px, 4vw, 60px); max-width: 230px; padding: 12px 16px 13px; border-radius: 18px 18px 4px 18px; background: #fff; color: #0b0908; font-size: 14.5px; line-height: 1.35; font-weight: 600; box-shadow: 0 12px 30px rgba(0, 0, 0, .35); pointer-events: auto; transform-origin: 100% 100%; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; }
 .ladyk .bub.hide { transform: scale(.4); opacity: 0; }
 .ladyk .bub b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 13px; color: #1fa760; margin-bottom: 2px; }
 .ladyk .bub a { display: inline-flex; margin-top: 8px; padding: 6px 12px; border-radius: 99px; background: #0b0908; color: #d4ff3d; text-decoration: none; font-size: 13px; }
@@ -285,9 +295,9 @@ body:has(.cine-hero) .site-header:not(.is-solid) { color: #f6f1ea; }
 .ladyk.gone { transform: translateY(110%) !important; }
 @media (max-width: 600px) { .ladyk .bub { max-width: 190px; font-size: 13.5px; } }
 @media print { .ladyk { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .ladyk .fig, .ladyk .fig .lkring, .ladyk.talk .fig .hand { animation: none; } }
 @media (max-width: 600px) {
-  .ladyk .fig { width: 92px; margin-left: -22px; }
-  .ladyk .bub { max-width: 165px; font-size: 12.5px; padding: 10px 12px; margin-bottom: 128px; }
+  .ladyk .fig { width: 70px; }
+  .ladyk .bub { max-width: 165px; font-size: 12.5px; padding: 10px 12px; margin-bottom: 36px; }
   .ladyk .bub a { display: none; }
 }
-.ladyk .fig svg { overflow: visible; }

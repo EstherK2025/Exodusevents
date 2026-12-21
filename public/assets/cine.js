@@ -122,8 +122,6 @@
   if (!lk) return;
   var en = document.documentElement.lang.indexOf("en") === 0;
   var bub = lk.querySelector(".bub"), txt = lk.querySelector(".bub span"), cta = lk.querySelector(".bub a");
-  var g = function (id) { return document.getElementById("lk-" + id); };
-  var all = g("all"), head = g("head"), armW = g("armW"), foreW = g("foreW"), eyeL = g("eyeL"), eyeR = g("eyeR"), mouth = g("mouth");
   var MSG = {
     hero: en ? "Hi! I'm Lady K. Scroll down, I'll show you around." : "Coucou ! Moi, c'est Lady K. Descendez, je vous fais visiter.",
     vitrine: en ? "Look: every site gets its own colours." : "Regardez : chaque site a ses couleurs.",
@@ -134,7 +132,7 @@
   var closed = false;
   try { closed = sessionStorage.getItem("ladyk-off") === "1"; } catch (e) {}
   if (closed) { lk.hidden = true; return; }
-  var talkUntil = 0, waveUntil = 0, current = "";
+  var current = "";
   function say(k) {
     if (!MSG[k] || k === current) return;
     current = k;
@@ -145,8 +143,9 @@
       bub.classList.remove("hide");
       clearTimeout(say.t);
       say.t = setTimeout(function () { bub.classList.add("hide"); }, 5000);
-      talkUntil = performance.now() + 1600;
-      waveUntil = performance.now() + 1800;
+      lk.classList.add("talk");
+      clearTimeout(say.w);
+      say.w = setTimeout(function () { lk.classList.remove("talk"); }, 1800);
     }, 280);
   }
   setTimeout(function () { lk.classList.add("on"); say("hero"); }, 2600);
@@ -158,22 +157,4 @@
   }, { passive: true });
   lk.querySelector(".fig").addEventListener("click", function () { bub.classList.remove("hide"); var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
   lk.querySelector(".x").addEventListener("click", function () { lk.classList.add("gone"); try { sessionStorage.setItem("ladyk-off", "1"); } catch (e) {} });
-  var MO = ["M-12 -2 Q0 -6 12 -2 Q0 11 -12 -2Z", "M-11 -2 Q0 -6 11 -2 Q0 16 -11 -2Z", "M-12 -2 Q0 -6 12 -2 Q0 13 -12 -2Z", "M-9 -2 Q0 -5 9 -2 Q0 14 -9 -2Z"];
-  function anim(now) {
-    var t = now / 1000;
-    var w = 0;
-    if (!reduce && now < waveUntil) w = Math.max(0, Math.min(1, (waveUntil - now) / 300, (now - waveUntil + 1800) / 300));
-    armW.setAttribute("transform", "translate(144 160) rotate(" + (w * -128 + (1 - w) * Math.sin(t * 1.6) * 3).toFixed(1) + ")");
-    foreW.setAttribute("transform", "translate(8 58) rotate(" + (w * (-20 + Math.sin(t * 14) * 30)).toFixed(1) + ")");
-    if (!reduce) {
-      all.setAttribute("transform", "rotate(" + (Math.sin(t * 1.6) * 1.2).toFixed(2) + " 110 420)");
-      head.setAttribute("transform", "rotate(" + (Math.sin(t * 1.1) * 3 + w * 5).toFixed(2) + " 111 130)");
-    }
-    var bl = (t % 3.7) < 0.12 ? 0.1 : 1;
-    eyeL.setAttribute("transform", "translate(98 90) scale(1 " + bl + ")");
-    eyeR.setAttribute("transform", "translate(124 90) scale(1 " + bl + ")");
-    if (mouth) mouth.setAttribute("d", now < talkUntil ? MO[1 + Math.floor((Math.sin(t * 37) * 0.5 + 0.5) * 2.99)] : MO[0]);
-    requestAnimationFrame(anim);
-  }
-  requestAnimationFrame(anim);
 })();
