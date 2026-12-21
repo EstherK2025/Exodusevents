@@ -85,3 +85,15 @@
   .pf-about, .pf-works, .pf-xp, .pf-edu { grid-template-columns: 1fr; }
   .pf-stats { grid-template-columns: 1fr 1fr; }
 }
+
+/* Oui / Non */
+.pf-yn { position: relative; width: min(440px, 100%); height: 170px; margin: 26px auto 0; }
+.pf-yn .pf-btn { position: absolute; top: 20px; min-width: 120px; justify-content: center; font-size: 1.05rem; cursor: pointer; font-family: inherit; }
+#pf-oui { left: calc(50% - 130px); }
+#pf-non { left: calc(50% + 10px); transition: left .25s cubic-bezier(.2,.8,.2,1), top .25s cubic-bezier(.2,.8,.2,1); }
+.pf-mail { margin-top: 26px; }
+.pf-mail p { margin: 0 auto; }
+.pf-mail .pf-btns { justify-content: center; margin-top: 14px; }
+.pf-mail button.pf-btn { cursor: pointer; font-family: inherit; }
+.pf-or { margin-top: 16px !important; font-size: .95rem; }
+.pf-or a { color: var(--ink); }

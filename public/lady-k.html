@@ -173,11 +173,50 @@
   <section class="pf-section wrap pf-end" id="contact-k">
     <h2 class="reveal">Tu veux travailler avec moi ?</h2>
     <p class="reveal">Un site, un événement, une question sur la sécurité de tes données ? Écris-moi, je te réponds moi-même.</p>
-    <div class="pf-btns reveal">
-      <a class="pf-btn" href="/#contact">Réserver un appel gratuit <span aria-hidden="true">→</span></a>
-      <a class="pf-btn pf-btn--ghost" href="mailto:contact@exoduseagency.ca">contact@exoduseagency.ca</a>
+    <div class="pf-yn reveal" id="pf-yn">
+      <button type="button" class="pf-btn" id="pf-oui">Oui</button>
+      <button type="button" class="pf-btn pf-btn--ghost" id="pf-non" tabindex="-1">Non</button>
+    </div>
+    <div class="pf-mail" id="pf-mail" hidden>
+      <p>Super ! Écris-moi ici :</p>
+      <div class="pf-btns">
+        <a class="pf-btn" href="mailto:contact@exoduseagency.ca">contact@exoduseagency.ca</a>
+        <button type="button" class="pf-btn pf-btn--ghost" id="pf-copy">Copier</button>
+      </div>
+      <p class="pf-or">ou <a href="/#contact">réserve un appel gratuit</a></p>
     </div>
   </section>
+<script>
+(function () {
+  var zone = document.getElementById("pf-yn"), non = document.getElementById("pf-non"), oui = document.getElementById("pf-oui");
+  var mail = document.getElementById("pf-mail"), copy = document.getElementById("pf-copy");
+  function fuir(e) {
+    if (e) e.preventDefault();
+    var z = zone.getBoundingClientRect(), b = non.getBoundingClientRect(), o = oui.getBoundingClientRect();
+    var x, y, n = 0;
+    do {
+      x = Math.random() * (z.width - b.width);
+      y = Math.random() * (z.height - b.height);
+      n++;
+    } while (n < 60 && ((Math.abs(z.left + x - o.left) < b.width + 20 && Math.abs(z.top + y - o.top) < b.height + 20) || Math.hypot(z.left + x - b.left, z.top + y - b.top) < 110));
+    non.style.left = x + "px"; non.style.top = y + "px"; non.classList.add("bouge");
+  }
+  ["pointerenter", "pointerdown", "touchstart", "click", "focus"].forEach(function (ev) { non.addEventListener(ev, fuir, { passive: false }); });
+  zone.addEventListener("pointermove", function (e) {
+    var b = non.getBoundingClientRect();
+    if (Math.abs(e.clientX - (b.left + b.width / 2)) < b.width / 2 + 40 && Math.abs(e.clientY - (b.top + b.height / 2)) < b.height / 2 + 40) fuir();
+  });
+  oui.addEventListener("click", function () {
+    zone.hidden = true; mail.hidden = false;
+    var a = mail.querySelector("a"); if (a) a.focus();
+  });
+  copy.addEventListener("click", function () {
+    var t = "contact@exoduseagency.ca";
+    var ok = function () { copy.textContent = "Copié !"; setTimeout(function () { copy.textContent = "Copier"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); 
+  });
+})();
+</script>
 </div>
 </main>
 <footer class="site-footer">
