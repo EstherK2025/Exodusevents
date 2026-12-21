@@ -301,3 +301,8 @@ body:has(.cine-hero) .site-header:not(.is-solid) { color: #f6f1ea; }
   .ladyk .bub { max-width: 165px; font-size: 12.5px; padding: 10px 12px; margin-bottom: 36px; }
   .ladyk .bub a { display: none; }
 }
+@media (max-width: 700px) {
+  .manifest { padding: 90px 24px 70px; }
+  .manifest p { font-size: clamp(1.6rem, 7.4vw, 2.1rem); line-height: 1.14; letter-spacing: .01em; }
+}
+.manifest p span { white-space: nowrap; }
