@@ -4,6 +4,14 @@
 > l'on travaille désormais**, pour le site d'Exodus Events Agency comme pour les
 > sites livrés aux clients et le contenu des réseaux sociaux.
 
+## En trois mots (selon Lady K)
+
+**Très fraîche · jeune, Gen Z · exceptionnelle.**
+
+- *Fraîche* : du mouvement partout, des couleurs vives sur fond sombre, rien de figé.
+- *Gen Z* : codes TikTok (mots géants, texte cinétique, sous-titres mot par mot, phrases courtes, ton direct), mais **jamais enfantin** : on garde l'expertise (verre dépoli, code, rigueur) pour rassurer une entreprise ou une école.
+- *Exceptionnelle* : chaque page doit provoquer un « wow » dès la première seconde ; zéro modèle copié-collé.
+
 ## Les 5 références (vidéos TikTok envoyées)
 
 | # | Créateur | Ce qu'on en retient |
