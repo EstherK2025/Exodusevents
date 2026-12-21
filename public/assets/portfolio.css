@@ -154,3 +154,13 @@ body:has(.pf) .meet { display: none; }
   #pf-oui { left: 0; }
   #pf-non { left: 140px; }
 }
+
+/* Portrait studio : étiquettes sur les bords, loin du visage */
+.pf-chip.c1 { left: -10%; right: auto; top: 6%; }
+.pf-chip.c2 { right: -16%; left: auto; top: 66%; }
+.pf-chip.c3 { left: -2%; right: auto; bottom: 4%; }
+@media (max-width: 900px) {
+  .pf-chip.c1 { left: auto; right: -6%; top: -13%; }
+  .pf-chip.c2 { left: -10%; right: auto; top: auto; bottom: 18%; }
+  .pf-chip.c3 { left: auto; right: -8%; bottom: 0; }
+}
