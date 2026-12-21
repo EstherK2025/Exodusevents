@@ -97,3 +97,60 @@
 .pf-mail button.pf-btn { cursor: pointer; font-family: inherit; }
 .pf-or { margin-top: 16px !important; font-size: .95rem; }
 .pf-or a { color: var(--ink); }
+
+/* Le lien « Rencontrer Lady K » du pied de page est inutile sur la page elle-même */
+body:has(.pf) .meet { display: none; }
+.pf-swipe { display: none; }
+
+/* Téléphone */
+@media (max-width: 700px) {
+  .pf-section { padding-top: 64px; }
+  .pf-h { text-align: left; font-size: 1.55rem; margin-bottom: 20px; }
+  .pf-hero { padding-top: 18px; gap: 26px; }
+  .pf-portrait { width: min(290px, 70vw); margin-top: 46px; }
+  .pf-hero h1 { font-size: 2.15rem; }
+  .pf-role { font-size: 1rem; color: var(--ink); }
+  .pf-lead { font-size: .98rem; }
+  .pf-btns { flex-wrap: nowrap; }
+  .pf-hero .pf-btn { flex: 1; justify-content: center; padding: 13px 12px; }
+
+  /* infos en liste */
+  .pf-about { gap: 22px; }
+  .pf-facts { grid-template-columns: 1fr; }
+  .pf-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 16px; }
+  .pf-facts dd { margin: 0; text-align: right; }
+
+  /* projets : on fait glisser */
+  .pf-works { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 6px; scroll-padding: 0 20px; scrollbar-width: none; }
+  .pf-works::-webkit-scrollbar { display: none; }
+  .pf-works article { flex: 0 0 84%; scroll-snap-align: start; }
+  .pf-works article.reveal { opacity: 1; transform: none; }
+  .pf-swipe { display: flex; align-items: center; gap: 8px; margin: -8px 0 16px; color: var(--mute); font-size: .88rem; }
+  .pf-swipe svg { width: 18px; height: 18px; }
+
+  /* événements en liste */
+  .pf-stats { display: block; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .pf-stats div { display: grid; grid-template-columns: 92px 1fr; column-gap: 14px; border: 0; border-radius: 0; padding: 16px; }
+  .pf-stats div + div { border-top: 1px solid var(--line); }
+  .pf-stats b { grid-row: span 2; font-size: 1.35rem; align-self: center; }
+  .pf-stats span { margin: 0; }
+
+  /* parcours et formation en fil */
+  .pf-xp, .pf-edu { gap: 0; border-left: 2px solid var(--line); margin-left: 6px; }
+  .pf-xp article, .pf-edu article { position: relative; border: 0; border-radius: 0; padding: 0 0 26px 22px; background: none; }
+  .pf-xp article::before, .pf-edu article::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); }
+  .pf-xp article:last-child, .pf-edu article:last-child { padding-bottom: 4px; }
+  .pf-tools { justify-content: flex-start; margin-top: 26px; }
+  .pf-tools li { font-size: .85rem; padding: 7px 12px; }
+
+  .pf-end { text-align: left; }
+  .pf-end p { margin-left: 0; }
+  .pf-end h2 { font-size: 1.75rem; }
+  .pf-mail .pf-btns, .pf-end .pf-btns { justify-content: flex-start; }
+}
+@media (max-width: 700px) {
+  .pf-hero h1 { text-wrap: balance; }
+  .pf-end .pf-yn { margin-left: 0; width: 100%; }
+  #pf-oui { left: 0; }
+  #pf-non { left: 140px; }
+}
