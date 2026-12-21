@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#ece7e3}
+body{font-family:"Inter Tight",system-ui,sans-serif;color:#141210;-webkit-font-smoothing:antialiased}
+#bg{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 45%,#f7f3f0 0%,#ebe5e0 60%,#ddd5cf 100%)}
+#glow{position:absolute;width:900px;height:900px;left:90px;top:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,60,.16),transparent 65%);filter:blur(20px)}
+#stage{position:absolute;inset:0;transform-origin:540px 960px}
+.abs{position:absolute;will-change:transform,opacity,filter}
+.w{border-radius:64px;box-shadow:0 40px 80px -30px rgba(40,25,15,.35),0 10px 24px -10px rgba(40,25,15,.18)}
+/* captions */
+.cap{position:absolute;left:0;right:0;top:150px;text-align:center;font-weight:600;font-size:80px;letter-spacing:-.025em;line-height:1.05}
+.cap span{display:inline-block;margin:0 .13em;will-change:transform,opacity,filter}
+.cap .a{color:#ff5a3c}
+/* clock */
+#clock{background:#fff;width:380px;height:380px}
+#clock .face{position:absolute;inset:30px}
+#clock .n{position:absolute;width:60px;text-align:center;font-weight:500;font-size:38px;color:#111}
+#clock .hand{position:absolute;left:50%;bottom:50%;transform-origin:50% 100%;border-radius:8px}
+#clock .hh{width:14px;height:92px;margin-left:-7px;background:#111}
+#clock .mh{width:10px;height:136px;margin-left:-5px;background:#111}
+#clock .sh{width:4px;height:150px;margin-left:-2px;background:#ff5a3c}
+#clock .pin{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:#ff5a3c;border:5px solid #fff}
+/* date */
+#date{background:#151311;color:#fff;width:290px;height:290px;padding:34px}
+#date small{color:#ff5a3c;font-weight:700;font-size:28px;letter-spacing:.06em}
+#date b{display:block;font-size:150px;font-weight:500;line-height:1;margin-top:6px;letter-spacing:-.04em}
+#date i{font-style:normal;color:#9a938d;font-size:28px}
+/* weather */
+#meteo{background:linear-gradient(160deg,#2d5fb8,#173a7a);color:#fff;width:290px;height:290px;padding:34px}
+#meteo small{font-size:28px;font-weight:600}
+#meteo b{display:block;font-size:110px;font-weight:400;line-height:1.05;letter-spacing:-.03em}
+#meteo i{font-style:normal;font-size:26px;opacity:.85}
+/* chat */
+#chat{background:#151311;color:#fff;width:820px;padding:36px 40px 40px;border-radius:60px}
+#chat .hd{display:flex;align-items:center;gap:16px;font-weight:600;font-size:32px}
+#chat .av{display:flex}
+#chat .av em{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:26px;font-weight:700;border:4px solid #151311;margin-right:-16px}
+#chat .hd small{margin-left:auto;color:#8c857f;font-weight:400;font-size:26px}
+#chat .b{display:inline-block;margin-top:22px;padding:20px 30px;border-radius:36px;font-size:34px;background:#2a2724}
+#chat .me{display:flex;justify-content:flex-end}
+#chat .me .b{background:#ff5a3c}
+#chat .dots{display:inline-flex;gap:10px;margin-top:22px;padding:24px 30px;border-radius:36px;background:#2a2724}
+#chat .dots i{width:14px;height:14px;border-radius:50%;background:#8c857f}
+/* phone */
+#phone{width:600px;height:1298px;border-radius:96px;background:#0d0c0b;padding:18px;box-shadow:0 60px 120px -40px rgba(30,15,5,.55),0 0 0 3px #3a3633 inset}
+#screen{position:relative;width:100%;height:100%;border-radius:80px;overflow:hidden;background:#fff}
+#island{position:absolute;left:50%;top:22px;width:170px;height:50px;margin-left:-85px;border-radius:30px;background:#000;z-index:20}
+.scr{position:absolute;inset:0}
+.scr img{width:100%;display:block}
+/* search screen */
+#s-search{background:#f2f2f7;padding:110px 34px 0}
+#s-search .st{position:absolute;top:30px;left:56px;font-weight:600;font-size:26px}
+#s-search h4{font-size:58px;font-weight:700;letter-spacing:-.02em}
+#s-search .field{margin-top:22px;height:76px;border-radius:22px;background:#e3e3e8;display:flex;align-items:center;padding:0 24px;gap:14px;font-size:32px;color:#111}
+#s-search .field svg{flex:none}
+#caret{display:inline-block;width:3px;height:38px;background:#ff5a3c;vertical-align:middle;margin-left:2px}
+#s-search .sug{margin-top:26px;color:#8a8a8e;font-size:24px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+#res{margin-top:18px;background:#fff;border-radius:28px;padding:24px;display:flex;gap:22px;align-items:center}
+#res img{width:96px;height:96px;border-radius:22px;object-fit:cover;background:#f6eef9}
+#res b{display:block;font-size:32px}
+#res span{display:block;color:#8a8a8e;font-size:25px;margin-top:4px}
+#res em{font-style:normal;color:#2f9e4f;font-size:24px;font-weight:600}
+#kb{position:absolute;left:0;right:0;bottom:0;height:430px;background:#d1d3d9;padding:22px 8px 0}
+#kb .row{display:flex;justify-content:center;gap:9px;margin-bottom:16px}
+#kb .k{width:47px;height:70px;border-radius:12px;background:#fff;box-shadow:0 2px 0 #898a8d;display:grid;place-items:center;font-size:30px}
+#kb .k.on{background:#b9bcc4}
+#kb .sp{width:300px}
+#kb .go{width:150px;background:#0a84ff;color:#fff;font-size:24px}
+/* tap */
+.tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:rgba(20,18,16,.28);border:4px solid rgba(255,255,255,.85);z-index:30}
+/* notif */
+#notif{background:rgba(255,255,255,.92);width:820px;padding:30px 34px;border-radius:48px;display:flex;gap:26px;align-items:center}
+#notif .ic{width:96px;height:96px;border-radius:26px;background:#25d366;display:grid;place-items:center;flex:none}
+#notif b{font-size:32px;display:block}
+#notif span{font-size:28px;color:#555;display:block;margin-top:4px}
+#notif small{margin-left:auto;align-self:flex-start;color:#888;font-size:24px}
+#agenda{background:#fff;width:380px;padding:34px 36px;border-radius:56px}
+#agenda small{color:#ff5a3c;font-weight:700;font-size:26px;letter-spacing:.06em}
+#agenda .ev{margin-top:18px;padding:14px 18px;border-left:7px solid #6f2a8a;background:#f6eef9;border-radius:14px;font-size:26px}
+#agenda .ev b{display:block;font-size:28px}
+#agenda .ev.g{border-color:#ff5a3c;background:#fff1ec}
+/* big */
+#big{position:absolute;left:0;right:0;top:700px;text-align:center;font-weight:600;font-size:104px;letter-spacing:-.03em;line-height:1.02}
+#big .a{color:#ff5a3c;font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.22em;letter-spacing:-.01em}
+#big span{display:inline-block}
+/* end */
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#endbg{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 45%,#3a1a12 0%,#0b0908 70%);opacity:0}
+#end{color:#f6f1ec}
+#end img{height:520px}
+#end .wm{margin-top:34px;font-family:"Instrument Serif",serif;font-size:72px;line-height:1}
+#end .tag{margin-top:30px;font-size:40px;color:#bdb5ae;font-weight:500}
+#end .url{margin-top:56px;font-size:58px;font-weight:700;letter-spacing:-.02em}
+#end .btn{margin-top:28px;display:inline-block;padding:26px 50px;border-radius:99px;background:#ff5a3c;color:#fff;font-size:36px;font-weight:600}
+#end .soc{margin-top:40px;font-size:34px;color:#bdb5ae}
+</style></head><body>
+<div id="bg"></div><div id="glow"></div>
+<div id="stage">
+  <div id="clock" class="abs w"><div class="face" id="face"></div><div class="pin"></div></div>
+  <div id="date" class="abs w"><small>SAMEDI</small><b>27</b><i>décembre</i></div>
+  <div id="meteo" class="abs w"><small>Dakar</small><b>27°</b><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#ffd36a" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><br><i>Ensoleillé</i></div>
+  <div id="chat" class="abs w">
+    <div class="hd"><span class="av"><em style="background:#e7b8bf;color:#5a1b2a">A</em><em style="background:#ffd36a;color:#5a3a00">F</em><em style="background:#9ad1c3;color:#0d4a3c">M</em></span><span style="margin-left:22px">Les copines</span><small>maintenant</small></div>
+    <div id="m1"><span class="b">On sort ce soir ?</span></div>
+    <div id="m2"><span class="dots"><i></i><i></i><i></i></span></div>
+    <div id="m3" class="me"><span class="b">Il me faut des tresses.</span></div>
+  </div>
+  <div id="agenda" class="abs w"><small>AUJOURD'HUI</small>
+    <div class="ev"><b>Knotless braids</b>Awa · 14 h 30</div>
+    <div class="ev g"><b>Nouvelle demande</b>WhatsApp</div></div>
+  <div id="notif" class="abs w"><div class="ic"><svg width="58" height="58" viewBox="0 0 24 24" fill="#fff"><path d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg></div>
+    <div><b>Nouvelle réservation</b><span>Awa · Knotless braids</span><span>Sam. 27 déc. · 14 h 30</span></div><small>WhatsApp</small></div>
+  <div id="phone" class="abs"><div id="screen"><div id="island"></div>
+    <div id="s-search" class="scr"><div class="st">10:02</div><h4>Rechercher</h4>
+      <div class="field"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8a8a8e" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span id="typed"></span><span id="caret"></span></div>
+      <div class="sug" id="sug">Suggestions</div>
+      <div id="res"><img src="img/nadrey-logo.png" alt=""><div><b>Nadrey Divine Beauty</b><span>Salon de coiffure &amp; onglerie · Dakar</span><em>Ouvert</em></div></div>
+      <div id="kb"></div></div>
+    <div id="s-hero" class="scr"><img src="img/n-hero.png"></div>
+    <div id="s-mach" class="scr"><img src="img/n-machine.png"></div>
+    <div id="s-mach2" class="scr"><img src="img/n-machine2.png"></div>
+    <div id="s-fau" class="scr"><img src="img/n-fauteuil.png"></div>
+    <div id="s-tir" class="scr"><img src="img/n-tiroir.png"></div>
+    <div class="tap" id="tap"></div>
+  </div></div>
+</div>
+<div id="caps"></div>
+<div id="big"><span>Des sites qui</span><br><span>vous ramènent</span><br><span class="a">des clients.</span></div>
+<div id="endbg"></div><div id="end"><img src="img/logo-arche.png" alt=""><div class="wm">Exodus Digital</div><div class="tag">Sites web sur mesure · Moncton</div><div class="url">exoduseagency.ca</div><div class="btn">Réservez votre appel gratuit</div><div class="soc">@ExodusEA__</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const k=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), ex=x=>x>=1?1:1-Math.pow(2,-10*x), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.5;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const L=(a,b,p)=>a+(b-a)*p;
+function S(el,{x=0,y=0,s=1,o=1,b=0,r=0}){el.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`;el.style.opacity=o;el.style.filter=b>0.05?`blur(${b}px)`:'none';}
+// clock face
+const face=$('face');for(let i=1;i<=12;i++){const a=i/12*Math.PI*2,R=132;const n=document.createElement('div');n.className='n';n.textContent=i;n.style.left=(160+Math.sin(a)*R-30)+'px';n.style.top=(160-Math.cos(a)*R-24)+'px';face.appendChild(n);}
+['hh','mh','sh'].forEach(c=>{const h=document.createElement('div');h.className='hand '+c;h.id=c;face.appendChild(h)});
+// keyboard
+const rows=['azertyuiop','qsdfghjklm','wxcvbn'];const kb=$('kb');
+rows.forEach(r=>{const d=document.createElement('div');d.className='row';[...r].forEach(c=>{const e=document.createElement('div');e.className='k';e.dataset.c=c;e.textContent=c;d.appendChild(e)});kb.appendChild(d)});
+{const d=document.createElement('div');d.className='row';d.innerHTML='<div class="k" style="width:110px;font-size:22px">123</div><div class="k sp" style="font-size:22px">espace</div><div class="k go">rechercher</div>';kb.appendChild(d)}
+// captions
+const CAPS=[[0.25,3.25,'Samedi,|*10 h.'],[3.45,6.45,'Elle veut|*des tresses.'],[6.65,10.05,'Elle tape|*votre nom.'],[10.25,12.65,'Votre site|*s\'ouvre.'],[12.85,15.65,'Elle|*choisit.'],[15.85,19.25,'Elle|*réserve.'],[19.45,22.45,'Vous recevez|*la demande.']];
+const capsEl=$('caps');
+const capNodes=CAPS.map(([a,b,txt])=>{const d=document.createElement('div');d.className='cap';
+  txt.split('|').forEach(part=>{const acc=part[0]==='*';(acc?part.slice(1):part).split(' ').forEach(w=>{const s=document.createElement('span');s.textContent=w;if(acc)s.className='a';d.appendChild(s)})});capsEl.appendChild(d);return d});
+const word=(t,t0,i)=>{const p=eo(k(t,t0+i*0.11,t0+i*0.11+0.5));return p};
+window.render=function(t){
+  // captions
+  CAPS.forEach(([a,b],ci)=>{const d=capNodes[ci];const vis=t>=a-0.01&&t<=b+0.01;d.style.display=vis?'block':'none';if(!vis)return;
+    const out=k(t,b-0.32,b);[...d.children].forEach((s,i)=>{const p=word(t,a,i);S(s,{y:L(34,0,p)-out*20,o:p*(1-out),b:L(16,0,p)+out*12})})});
+  // camera: gentle zoom per scene
+  const cam=1+0.03*Math.sin(t*0.35);$('stage').style.transform=`scale(${cam})`;
+  // ---- S1 widgets
+  const inC=back(k(t,0.0,0.9)), inD=back(k(t,0.25,1.1)), inM=back(k(t,0.45,1.3));
+  // positions: scene1 centered row; scene2 move up; scene3 fly out; scene7 return around phone
+  const up=eio(k(t,3.3,4.1)), gone=eio(k(t,6.5,7.2)), ret=eio(k(t,19.3,20.3)), fin=eio(k(t,22.4,23.0));
+  // clock
+  let cx=L(185,111,up),cy=L(L(1950,800,inC),410,up);let cs=L(1,0.72,up),co=Math.min(1,k(t,0,0.4));
+  cy=L(cy,-500,gone);co*=1-gone;
+  if(t>19.3){cx=L(1300,630,ret);cy=820;cs=0.72;co=ret*(1-fin)}
+  S($('clock'),{x:cx,y:cy,s:cs,o:co,b:fin*20});
+  // date
+  let dx=L(605,427,up),dy=L(L(1950,690,inD),455,up),ds=L(1,0.72,up),dob=Math.min(1,k(t,0.25,0.6));
+  dy=L(dy,-500,gone);dob*=1-gone;
+  if(t>19.3){dx=L(1300,675,ret);dy=575;ds=0.72;dob=ret*(1-fin)}
+  S($('date'),{x:dx,y:dy,s:ds,o:dob,b:fin*20});
+  // meteo
+  let mx=L(605,665,up),my=L(L(1950,1000,inM),455,up),ms=L(1,0.72,up),mo=Math.min(1,k(t,0.45,0.8));
+  my=L(my,-500,gone);mo*=1-gone;if(t>19.3)mo=0;
+  S($('meteo'),{x:mx,y:my,s:ms,o:mo});
+  // chat
+  const cin=back(k(t,3.5,4.3));let chy=L(1950,860,cin),cho=k(t,3.5,3.9);chy=L(chy,2000,gone);cho*=1-gone;
+  S($('chat'),{x:130,y:chy,o:cho});
+  const m1=eo(k(t,3.9,4.25)),dots=k(t,4.3,4.4)*(1-k(t,5.0,5.05)),m3=back(k(t,5.05,5.45));
+  S($('m1'),{o:m1,y:L(20,0,m1),s:L(.9,1,m1)});$('m2').style.display=(t>4.3&&t<5.05)?'block':'none';
+  [...$('m2').querySelectorAll('i')].forEach((d,i)=>{d.style.opacity=.4+.6*Math.abs(Math.sin(t*6-i*0.7))});
+  $('m3').style.display=t>=5.05?'flex':'none';S($('m3'),{o:Math.min(1,m3*1.5),y:L(24,0,m3),s:L(.85,1,m3)});
+  // clock hands: 9:40 -> 10:02
+  const mins=L(-20,2,eio(k(t,0.3,2.2)))+t*0.02;const hourA=(10+mins/60)*30,minA=mins*6,secA=t*36;
+  $('hh').style.transform=`rotate(${hourA}deg)`;$('mh').style.transform=`rotate(${minA}deg)`;$('sh').style.transform=`rotate(${secA}deg)`;
+  // ---- phone
+  const pin=eo(k(t,6.6,7.5));let px=240,py=L(1950,400,pin),ps=1,po=k(t,6.6,6.9);
+  const shrink=eio(k(t,19.3,20.3));if(t>19.3){px=L(240,30,shrink);py=L(400,600,shrink);ps=L(1,0.62,shrink)}
+  po*=1-fin;
+  S($('phone'),{x:px,y:py,s:ps,o:po,b:fin*20});$('phone').style.transformOrigin='300px 0';
+  // search typing
+  const name='nadrey';const tp=k(t,7.7,9.0);const n=Math.floor(tp*name.length+0.0001);
+  $('typed').textContent=name.slice(0,n).replace(/^n/,'N');$('caret').style.opacity=(Math.floor(t*2.4)%2&&tp<1)?0:1;
+  [...kb.querySelectorAll('.k')].forEach(e=>e.classList.toggle('on',tp>0&&tp<1&&e.dataset.c===name[Math.max(0,n-1)]&&((tp*name.length)%1)<0.5));
+  const rr=eo(k(t,9.05,9.35));S($('res'),{o:rr,y:L(30,0,rr)});$('sug').style.opacity=1-rr;
+  // screens
+  const sh=(id,a,b,fx)=>{const e=$(id);const vis=t>=a&&t<b;e.style.display=vis?'block':'none';if(vis&&fx)fx(e)};
+  sh('s-search',0,10.5);
+  const hp=eo(k(t,10.15,10.6));
+  sh('s-hero',10.15,13.2,e=>{S(e,{o:hp,s:L(1.08,1,hp)+0.03*k(t,10.6,13.2)})});
+  sh('s-mach',12.9,14.9,e=>{const p=eio(k(t,12.9,13.35));S(e,{x:L(600,0,p)})});
+  sh('s-mach2',14.75,16.2,e=>{S(e,{o:k(t,14.75,14.95)})});
+  sh('s-fau',15.95,18.0,e=>{const p=eio(k(t,15.95,16.4));S(e,{x:L(600,0,p)})});
+  sh('s-tir',17.25,99,e=>{const p=eio(k(t,17.25,17.75));S(e,{x:L(600,0,p)})});
+  // taps
+  const taps=[[9.55,9.95,282,560],[14.35,14.8,232,520],[16.75,17.2,282,720],[18.55,19.0,282,1180]];
+  let tv=0,tx=0,ty=0,ts=1;for(const [a,b,x,y] of taps){if(t>=a&&t<=b){const p=k(t,a,b);tv=p<.25?p/.25:1-(p-.25)/.75;ts=L(1.3,.85,eo(Math.min(1,p/.4)));tx=x;ty=y}}
+  $('tap').style.left=tx+'px';$('tap').style.top=ty+'px';$('tap').style.opacity=tv*0.95;$('tap').style.transform=`scale(${ts})`;
+  if(t>9.75&&t<10.2){const p=k(t,9.75,10.2);$('res').style.background=`rgba(230,230,235,${1-p})`}else $('res').style.background='#fff';
+  // notif + agenda
+  const ni=back(k(t,20.0,20.7));S($('notif'),{x:130,y:L(-300,330,ni),o:k(t,20.0,20.3)*(1-fin),b:fin*20});
+  const ai=back(k(t,20.6,21.3));S($('agenda'),{x:L(1200,630,ai),y:1190,o:k(t,20.6,20.9)*(1-fin),s:.9,b:fin*20});
+  // bg glow
+  $('glow').style.opacity=0.6+0.4*Math.sin(t*0.8);
+  // big text
+  const big=$('big');const bv=t>=22.7&&t<25.3;big.style.display=bv?'block':'none';
+  if(bv){const out=k(t,24.9,25.3);[...big.querySelectorAll('span')].forEach((s,i)=>{const p=eo(k(t,22.75+i*0.18,23.35+i*0.18));S(s,{y:L(40,0,p),o:p*(1-out),b:L(18,0,p)+out*16})})}
+  // end card
+  $('endbg').style.opacity=eio(k(t,24.95,25.45));
+  const end=$('end');const ev=t>=25.2;end.style.display=ev?'flex':'none';
+  if(ev){[...end.children].forEach((c,i)=>{const p=eo(k(t,25.3+i*0.16,25.95+i*0.16));S(c,{y:L(40,0,p),o:p,b:L(14,0,p)})})}
+};
+window.render(0);
+</script></body></html>
