@@ -165,3 +165,28 @@
   document.querySelectorAll("[data-offer]").forEach(function (el) { el.remove(); });
   document.querySelectorAll("#d-besoin option").forEach(function (o) { if (/21.26/.test(o.textContent)) o.remove(); });
 })();
+
+/* Tarifs : devise choisie selon le visiteur, modifiable */
+(function () {
+  var out = document.querySelector("[data-price]"); if (!out) return;
+  var en = document.documentElement.lang.indexOf("en") === 0;
+  var P = en
+    ? { xof: "100,000 FCFA", eur: "€250", cad: "CA$400", usd: "US$300" }
+    : { xof: "100\u00a0000\u00a0FCFA", eur: "250\u00a0€", cad: "400\u00a0$\u00a0CA", usd: "300\u00a0$\u00a0US" };
+  var btns = document.querySelectorAll("[data-cur]");
+  function set(c) {
+    out.textContent = P[c];
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.cur === c ? "true" : "false"); });
+    try { localStorage.setItem("exodus-cur", c); } catch (e) {}
+  }
+  var c = null;
+  try { c = localStorage.getItem("exodus-cur"); } catch (e) {}
+  if (!P[c]) {
+    var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+    var langs = (navigator.languages || [navigator.language || ""]).join(",");
+    var ca = /^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Regina|Halifax|Moncton|St_Johns|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Dawson_Creek|Swift_Current|Nipigon|Thunder_Bay)/.test(tz);
+    c = /^Africa\//.test(tz) ? "xof" : /^Europe\//.test(tz) ? "eur" : ca ? "cad" : /^(America|Pacific\/Honolulu)/.test(tz) && /-US\b/.test(langs) ? "usd" : "cad";
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.cur); }); });
+  set(c);
+})();
