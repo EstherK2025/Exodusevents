@@ -6,6 +6,7 @@ I['pen']=I.get('pen','<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7
 I['msg']='<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/>'
 I['doc']='<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>'
 I['rocket']='<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3 6-8c3-3 7-3 9-3 0 2 0 6-3 9l-8 6z"/><circle cx="15" cy="9" r="2"/>'
+I['alert']='<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17v.5"/>'
 I['hand']='<path d="M7 11V6a2 2 0 1 1 4 0v5M11 10V4a2 2 0 1 1 4 0v6M15 10V6a2 2 0 1 1 4 0v7a8 8 0 0 1-8 8h-1a7 7 0 0 1-6-3l-2-4a2 2 0 0 1 3-2l2 2"/>'
 
 def jit(seed):
@@ -67,12 +68,34 @@ A=[
  pair('wed','wed.png',"Pour un mariage :","Une idée… <em>une enveloppe à ouvrir.</em>","le site de mariage",[('heart','RSVP'),('calendar','Programme'),('gift','Surprise')],"On touche l'écran,<br>l'enveloppe s'ouvre."),
  pair('oly','oly.png',"Pour un grand événement :","Un plan… <em>un site complet.</em>","le site + la billetterie",[('ticket','Billets QR'),('globe','FR / EN'),('calendar','Programme')],"Tout sur<br>une seule page."),
  lambda n: S_(n,"Entre les deux :","Ce qui se passe <em>en coulisses.</em>",
-    postit(f'<b>Les étapes :</b>{checks(["Le design","Le code","Les tests sur téléphone","La mise en ligne"])}',70,60,-4,'#ffe27a',420)
+    postit(f'<b>Les étapes :</b>{checks(["Le design","Le code","Les tests","La mise en ligne"])}',70,60,-4,'#ffe27a',420)
     +f'<div class="print" style="left:560px;top:120px;width:440px;transform:rotate(4deg);z-index:3"><div class="tape"></div><div style="background:#161616;border-radius:4px;padding:26px 24px;font-family:JetBrains Mono;font-size:24px;line-height:1.6;color:#cfe9d8"><span style="color:#3ddc84">&lt;section</span> class="vitrine"<span style="color:#3ddc84">&gt;</span><br>&nbsp;&nbsp;<span style="color:#3ddc84">&lt;h1&gt;</span>L\'élégance<span style="color:#3ddc84">&lt;/h1&gt;</span><br>&nbsp;&nbsp;<span style="color:#3ddc84">&lt;a</span> class="btn"<span style="color:#3ddc84">&gt;</span><br>&nbsp;&nbsp;&nbsp;&nbsp;Voir la collection<br>&nbsp;&nbsp;<span style="color:#3ddc84">&lt;/a&gt;</span><br><span style="color:#3ddc84">&lt;/section&gt;</span></div><div class="cap">codé à la main</div></div>'
     +note("Pas de modèle tout fait :<br>chaque site est unique.",120,760,-3,50)+stamp(800,760,12,'SUR MESURE','FAIT MAIN · MONCTON','code',200),
     [('pen','Design'),('code','Code'),('phone','Tests mobile')]),
  lambda n: CTA(n,"Et votre idée ?","Envoyez-nous <em>votre croquis.</em>","Même dessiné sur une serviette !<br>On en fait un vrai site."),
 ]
+
+DEV=lambda n: S_(n,"Avant la livraison :","On teste <em>sur tous les écrans.</em>",
+    f'<div class="lap" style="left:30px;top:40px;width:720px"><div class="lsc"><img src="file://{S}mode-desk.png"></div><div class="lbs"></div><span class="okb" style="right:-14px;top:-14px">{ic("check",34,3.5)}</span></div>'
+    +f'<div class="tab" style="left:590px;top:330px;width:300px"><div class="tsc"><img src="file://{S}mode-tab.png"></div><span class="okb" style="right:-14px;top:-14px">{ic("check",34,3.5)}</span></div>'
+    +f'<div class="phn" style="left:850px;top:470px;width:190px"><div class="psc"><img src="file://{S}mode.png"></div><span class="okb" style="right:-14px;top:-14px">{ic("check",34,3.5)}</span></div>'
+    +note("Ordinateur, tablette,<br>iPhone, Android…",60,560,-4,56)+note("et tous les navigateurs.",60,700,-2,48),
+    [('code','Ordinateur'),('phone','Tablette & mobile'),('globe','Chrome · Safari · Firefox · Edge')])
+SEC=lambda n: S_(n,"Avant la livraison :","Des tests <em>de sécurité.</em>",
+    '<div class="print" style="left:60px;top:40px;width:640px;transform:rotate(-2deg);z-index:3"><div class="tape"></div><div class="rep"><div class="rh">'+ic('shield',40,2.4)+' Rapport de sécurité</div>'
+    +''.join(f'<div class="rl"><span>{a}</span><b>{ic("check",28,3.2)} OK</b></div>' for a in ["Connexion chiffrée (HTTPS)","Formulaires protégés (spam, attaques)","Accès administrateur protégé","Mots de passe chiffrés","Outils et extensions à jour","Sauvegarde complète"])
+    +'</div><div class="cap">vérifié avant chaque mise en ligne</div></div>'
+    +stamp(760,120,12,'SÉCURISÉ','TESTÉ AVANT LIVRAISON','shield',260)
+    +note("Vos données et celles<br>de vos clients<br>sont protégées.",720,620,-4,50),
+    [('shield','HTTPS'),('lock','Accès protégés'),('check','Sauvegarde')])
+QA=lambda n: S_(n,"Et ce n'est pas tout :","On vérifie <em>tout le reste.</em>",
+    postit(f'<b>La liste de contrôle :</b>{checks(["Vitesse de chargement","Chaque lien et bouton","Formulaires et paiements","Lisibilité (contraste, taille)","Orthographe relue","Visible sur Google"])}',50,40,-3,'#ffe27a',500)
+    +'<div class="print" style="left:620px;top:90px;width:400px;transform:rotate(4deg);z-index:3"><div class="tape"></div><div class="score">'
+    +f'<div class="sc"><b>1,8 s</b><span>{ic("zap",26)} chargement</span></div><div class="sc"><b>100 %</b><span>{ic("check",26,3)} liens testés</span></div><div class="sc"><b>0</b><span>{ic("alert",26)} erreur</span></div>'
+    +'</div><div class="cap">le bilan avant livraison</div></div>'
+    +note("Vous recevez un site<br>prêt, testé, rassurant.",600,760,-4,50),
+    [('zap','Rapide'),('check','Zéro erreur'),('chart','Google')])
+A[5:5]=[DEV,SEC,QA]
 # ---------- Carrousel 2 : les étapes
 def step(num,k,t,zone,ch): return lambda n: S_(n,k,t,f'<div class="bignum">{num}</div>'+zone,ch)
 B=[
@@ -106,4 +129,15 @@ import re
 css_path='/tmp/claude-0/car5/p2.css'
 c=open(css_path).read()
 if '.bignum' not in c: open(css_path,'w').write(c+EXTRA_CSS)
+c2=open(css_path).read()
+if '.lap{' not in c2: open(css_path,'w').write(c2+'''
+.lap{position:absolute;z-index:3}.lsc{background:#111;border-radius:18px 18px 0 0;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.22)}.lsc img{display:block;width:100%;border-radius:4px}
+.lbs{height:22px;background:#cfcac0;border-radius:0 0 16px 16px;margin:0 -30px}
+.tab{position:absolute;z-index:4;background:#111;border-radius:28px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.25)}.tsc img{display:block;width:100%;border-radius:12px}
+.phn{position:absolute;z-index:5;background:#111;border-radius:30px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.3)}.psc{aspect-ratio:390/760;overflow:hidden;border-radius:22px}.psc img{width:100%;display:block}
+.okb{position:absolute;width:58px;height:58px;border-radius:50%;background:#1fa760;color:#fff;display:grid;place-items:center;border:4px solid #f3f0e8;z-index:6}
+.rep{background:#161616;color:#e8f5ec;border-radius:4px;padding:30px 30px 20px}.rh{display:flex;gap:14px;align-items:center;font-weight:900;font-size:34px;color:#3ddc84;margin-bottom:14px}
+.rl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1.5px dashed rgba(255,255,255,.18);font-size:25px;font-weight:600}.rl b{display:flex;gap:6px;align-items:center;color:#3ddc84;font-family:'JetBrains Mono';font-size:22px;white-space:nowrap}
+.score{background:#fff;padding:22px 26px}.sc{padding:16px 0;border-bottom:2px dashed #e2ddd0}.sc:last-child{border:0}.sc b{display:block;font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:84px;line-height:.9;color:#1fa760}.sc span{display:flex;gap:8px;align-items:center;font-weight:700;font-size:24px;color:#444}
+''')
 build('c_idee',A,len(A)); build('c_etapes',B,len(B))
