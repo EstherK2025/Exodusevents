@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   const d = {
     nom: texte(body.nom, 120),
     organisation: texte(body.organisation, 160),
-    profil: texte(body.profil, 60),
+    profil: texte(body.profil, 60) || "Non précisé",
     besoin: texte(body.besoin, 80),
     courriel: texte(body.courriel, 160),
     telephone: texte(body.telephone, 40),
@@ -23,7 +23,7 @@ export default async function handler(req, res) {
   };
   const en = body.lang === "en";
   if (!d.nom) return res.status(400).json({ error: en ? "Please enter your name." : "Indiquez votre nom." });
-  if (!d.profil || !d.besoin) return res.status(400).json({ error: en ? "Please tell us who you are and what you need." : "Précisez votre profil et votre besoin." });
+  if (!d.besoin) return res.status(400).json({ error: en ? "Please tell us what you need." : "Précisez votre besoin." });
   if (!courrielValide(d.courriel)) return res.status(400).json({ error: en ? "Invalid email address." : "Adresse courriel invalide." });
 
   const lignes = [

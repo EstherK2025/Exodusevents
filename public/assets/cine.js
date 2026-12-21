@@ -158,3 +158,10 @@
   lk.querySelector(".fig").addEventListener("click", function () { bub.classList.remove("hide"); var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
   lk.querySelector(".x").addEventListener("click", function () { lk.classList.add("gone"); try { sessionStorage.setItem("ladyk-off", "1"); } catch (e) {} });
 })();
+
+/* Offre du 21 au 26 décembre : disparaît automatiquement après le 26 */
+(function () {
+  if (new Date() < new Date(2026, 11, 27)) return;
+  document.querySelectorAll("[data-offer]").forEach(function (el) { el.remove(); });
+  document.querySelectorAll("#d-besoin option").forEach(function (o) { if (/21.26/.test(o.textContent)) o.remove(); });
+})();
