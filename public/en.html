@@ -115,14 +115,10 @@
 </section>
 
 <section class="cine section price" id="tarifs">
-  <div class="wrap price-card reveal">
-    <div><span class="eyebrow">Pricing</span><h2 class="h2" style="margin-top:14px">Clear pricing, <em>from day one.</em></h2><p class="muted">The final price depends on your project: you get a detailed proposal after the free call, no commitment.</p></div>
-    <div class="price-box">
-      <div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="xof">FCFA</button><button type="button" data-cur="eur">€</button><button type="button" data-cur="cad">$ CA</button><button type="button" data-cur="usd">$ US</button></div>
-      <small>Custom website</small>
-      <p class="amount"><span>from</span> <b data-price>CA$400</b></p>
-      <a class="btn" href="#contact">Book your free call <span class="arrow">→</span></a>
-    </div>
+  <div class="wrap">
+    <div class="price-head reveal"><div><span class="eyebrow">Packages</span><h2 class="h2" style="margin-top:14px">Your website, <em>and what it takes to get noticed.</em></h2></div><div class="cur" role="group" aria-label="Currency"><button type="button" data-cur="xof">FCFA</button><button type="button" data-cur="eur">€</button><button type="button" data-cur="cad">$ CA</button><button type="button" data-cur="usd">$ US</button></div></div>
+    <div class="packs"><article class="pack reveal"><h3>Essential</h3><p class="pack-sub">Get online, fast and well.</p><p class="amount"><span>from</span> <b data-price data-xof="100,000 FCFA" data-eur="€250" data-cad="CA$400" data-usd="US$300">CA$400</b></p><ul><li>Custom one-page website</li><li>Built for phones</li><li>Secure, ready to share</li></ul><a class="btn btn--ghost" href="#contact" data-besoin="Essential package">Choose this package <span class="arrow">→</span></a></article><article class="pack pack--hot reveal"><span class="pack-badge">Most popular</span><h3>Launch</h3><p class="pack-sub">Launch your business on social media.</p><p class="amount"><span>from</span> <b data-price data-xof="175,000 FCFA" data-eur="€400" data-cad="CA$650" data-usd="US$475">CA$650</b></p><ul><li>Custom website</li><li>3 social media posters</li><li>1 promo video (Instagram and TikTok)</li><li>10-day content calendar</li></ul><a class="btn" href="#contact" data-besoin="Launch package">Choose this package <span class="arrow">→</span></a></article><article class="pack reveal"><h3>Visibility</h3><p class="pack-sub">A strong image, everywhere.</p><p class="amount"><span>from</span> <b data-price data-xof="275,000 FCFA" data-eur="€650" data-cad="CA$1,000" data-usd="US$750">CA$1,000</b></p><ul><li>Multi-page website</li><li>6 social media posters</li><li>2 promo videos</li><li>1 carousel</li><li>10-day content calendar</li></ul><a class="btn btn--ghost" href="#contact" data-besoin="Visibility package">Choose this package <span class="arrow">→</span></a></article></div>
+    <p class="muted price-note reveal">Starting prices. The final price depends on your project: you get a detailed proposal after the free call, no commitment.</p>
   </div>
 </section>
 
@@ -283,7 +279,7 @@ export default {
           <div class="field"><label for="d-nom">Your name *</label><input id="d-nom" name="nom" required autocomplete="name"></div>
           <div class="field"><label for="d-courriel">Email *</label><input id="d-courriel" type="email" name="courriel" required autocomplete="email"></div>
           <div class="field full"><label for="d-besoin">What you need *</label>
-            <select id="d-besoin" name="besoin" required><option value="">Choose…</option><option>Offer: free website creation (Dec. 21–26)</option><option>ME-IT · Website</option><option>ME-IT · Web application</option><option>ME-IT · System setup</option><option>ME-IT · Cybersecurity training</option><option>ME-IT · Cybersecurity talk</option><option>Wedding website</option><option>Event website</option><option>Custom platform (ticketing)</option><option>Not sure yet</option></select></div>
+            <select id="d-besoin" name="besoin" required><option value="">Choose…</option><option>Offer: free website creation (Dec. 21–26)</option><option>Essential package</option><option>Launch package</option><option>Visibility package</option><option>ME-IT · Website</option><option>ME-IT · Web application</option><option>ME-IT · System setup</option><option>ME-IT · Cybersecurity training</option><option>ME-IT · Cybersecurity talk</option><option>Wedding website</option><option>Event website</option><option>Custom platform (ticketing)</option><option>Not sure yet</option></select></div>
           <div class="field full"><label for="d-msg">A word about your project (optional)</label><textarea id="d-msg" name="message" rows="3" placeholder="E.g. a website for my hair salon"></textarea></div>
           <div class="hp" aria-hidden="true"><label for="d-website">Site</label><input id="d-website" name="website" tabindex="-1" autocomplete="off"></div>
         </div>
