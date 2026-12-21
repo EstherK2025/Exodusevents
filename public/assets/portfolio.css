@@ -1,5 +1,5 @@
 /* Page Lady K : portfolio clair et simple */
-.pf { --bg: #fafafa; --ink: #111; --mute: #666; --line: #e6e6e6; background: var(--bg); color: var(--ink); padding-top: var(--header-h); overflow: hidden; }
+.pf { --bg: #fff; --ink: #111; --mute: #666; --line: #e6e6e6; background: var(--bg); color: var(--ink); padding-top: var(--header-h); overflow: hidden; }
 .pf h1, .pf h2 { font-family: var(--sans); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
 .pf-section { padding-top: clamp(60px, 8vw, 100px); max-width: 1100px; }
 .pf-h { font-size: clamp(1.6rem, 2.8vw, 2.2rem); text-align: center; margin-bottom: 34px; }
