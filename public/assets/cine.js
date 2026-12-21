@@ -112,3 +112,95 @@
     });
   }
 })();
+
+/* ── Gen Z : bandes, autocollants, Lady K ──────────────── */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* Bandes de mots : défilement continu, accéléré par le défilement de la page */
+  var tracks = $$(".band .track").map(function (t) {
+    t.innerHTML += t.innerHTML; // doublé pour une boucle sans couture
+    return { el: t, x: 0, dir: t.closest(".band").classList.contains("b-ember") ? 1 : -1 };
+  });
+  var lastY = scrollY, boost = 0;
+  function tick() {
+    var dy = Math.abs(scrollY - lastY); lastY = scrollY;
+    boost = boost * 0.9 + Math.min(dy, 80) * 0.1;
+    tracks.forEach(function (t) {
+      var w = t.el.scrollWidth / 2;
+      t.x += t.dir * (0.6 + boost * 0.5);
+      if (t.x <= -w) t.x += w;
+      if (t.x > 0) t.x -= w;
+      t.el.style.transform = "translateX(" + t.x.toFixed(1) + "px)";
+    });
+    requestAnimationFrame(tick);
+  }
+  if (tracks.length && !reduce) requestAnimationFrame(tick);
+
+  /* Autocollants : sautent à l'écran quand on les voit */
+  var stks = $$(".stk");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("pop"); io.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    stks.forEach(function (s) { io.observe(s); });
+  } else stks.forEach(function (s) { s.classList.add("pop"); });
+
+  /* Lady K : fait coucou et guide vers le contact */
+  var lk = document.querySelector(".ladyk");
+  if (!lk) return;
+  var en = document.documentElement.lang.indexOf("en") === 0;
+  var bub = lk.querySelector(".bub"), txt = lk.querySelector(".bub span"), cta = lk.querySelector(".bub a");
+  var g = function (id) { return document.getElementById("lk-" + id); };
+  var armL = g("armL"), foreL = g("foreL"), eyeL = g("eyeL"), eyeR = g("eyeR"), mouth = g("mouth");
+  var MSG = {
+    hero: en ? "Hi! I'm Lady K. Scroll down, I'll show you around." : "Coucou ! Moi, c'est Lady K. Descendez, je vous fais visiter.",
+    vitrine: en ? "Look: every site gets its own colours." : "Regardez : chaque site a ses couleurs.",
+    "me-it": en ? "Websites, systems, cybersecurity: we do it all, no jargon." : "Sites, systèmes, cybersécurité : on fait tout, sans jargon.",
+    "a-propos": en ? "100% custom. Never copy-paste." : "100 % sur mesure. Jamais de copier-coller.",
+    contact: en ? "Right here! Tell me about your project." : "C'est ici ! Parlez-moi de votre projet."
+  };
+  var closed = false;
+  try { closed = sessionStorage.getItem("ladyk-off") === "1"; } catch (e) {}
+  if (closed) { lk.hidden = true; return; }
+  var talkUntil = 0, waveUntil = 0, current = "";
+  function say(k) {
+    if (!MSG[k] || k === current) return;
+    current = k;
+    bub.classList.add("hide");
+    setTimeout(function () {
+      txt.textContent = MSG[k];
+      cta.hidden = k === "contact";
+      bub.classList.remove("hide");
+      clearTimeout(say.t);
+      say.t = setTimeout(function () { bub.classList.add("hide"); }, 5000);
+      talkUntil = performance.now() + 1600;
+      waveUntil = performance.now() + 1800;
+    }, 280);
+  }
+  setTimeout(function () { lk.classList.add("on"); say("hero"); }, 2600);
+  var secs = ["vitrine", "me-it", "a-propos", "contact"].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  window.addEventListener("scroll", function () {
+    var mid = innerHeight * 0.5, k = scrollY < innerHeight * 0.6 ? "hero" : "";
+    secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top < mid && r.bottom > mid) k = s.id; });
+    if (k) say(k);
+  }, { passive: true });
+  lk.querySelector(".fig").addEventListener("click", function () { bub.classList.remove("hide"); var c = document.getElementById("contact"); if (c) c.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+  lk.querySelector(".x").addEventListener("click", function () { lk.classList.add("gone"); try { sessionStorage.setItem("ladyk-off", "1"); } catch (e) {} });
+  var MO = ["M-16 0 Q0 12 16 0", "M-13 -2 Q0 -4 13 -2 Q0 12 -13 -2Z", "M-14 -3 Q0 -6 14 -3 Q0 20 -14 -3Z", "M-9 -3 Q0 -6 9 -3 Q0 15 -9 -3Z"];
+  function anim(now) {
+    var t = now / 1000;
+    var w = 0;
+    if (!reduce && now < waveUntil) w = Math.max(0, Math.min(1, (waveUntil - now) / 300, (now - waveUntil + 1800) / 300));
+    armL.setAttribute("transform", "translate(84 262) rotate(" + (w * 155).toFixed(1) + ")");
+    foreL.setAttribute("transform", "translate(0 92) rotate(" + (w * (-30 + Math.sin(t * 14) * 28)).toFixed(1) + ")");
+    var bl = (t % 3.7) < 0.12 ? 0.1 : 1;
+    eyeL.setAttribute("transform", "translate(128 136) scale(1 " + bl + ")");
+    eyeR.setAttribute("transform", "translate(172 136) scale(1 " + bl + ")");
+    if (mouth) mouth.setAttribute("d", now < talkUntil ? MO[1 + Math.floor((Math.sin(t * 37) * 0.5 + 0.5) * 2.99)] : MO[0]);
+    requestAnimationFrame(anim);
+  }
+  requestAnimationFrame(anim);
+})();
