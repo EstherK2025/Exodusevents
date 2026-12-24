@@ -57,6 +57,16 @@ CREATE TABLE IF NOT EXISTS avis (
   message      TEXT,
   courriel     TEXT,
   langue       TEXT
+);
+CREATE TABLE IF NOT EXISTS visites (
+  jour     DATE NOT NULL,
+  page     TEXT NOT NULL,
+  source   TEXT NOT NULL,
+  pays     TEXT NOT NULL,
+  appareil TEXT NOT NULL,
+  visites  INTEGER NOT NULL DEFAULT 0,
+  vues     INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (jour, page, source, pays, appareil)
 );`;
 
 export const TABLES = {
@@ -110,4 +120,41 @@ export async function avisPublies() {
     "SELECT id, cree_le, nom, organisation, note, message FROM avis WHERE statut = 'publie' ORDER BY cree_le DESC LIMIT 30",
   );
   return r.rows;
+}
+
+// Compteur de visites maison : aucun témoin, aucune adresse IP enregistrée.
+// Une ligne par jour (heure de Moncton), page, source, pays et appareil.
+export async function compterVisite({ page, source, pays, appareil, nouvelle }) {
+  if (!dbActive) return;
+  await preparer();
+  await db().query(
+    `INSERT INTO visites (jour, page, source, pays, appareil, visites, vues)
+     VALUES ((now() AT TIME ZONE 'America/Moncton')::date, $1, $2, $3, $4, $5, 1)
+     ON CONFLICT (jour, page, source, pays, appareil)
+     DO UPDATE SET visites = visites.visites + EXCLUDED.visites, vues = visites.vues + 1`,
+    [page, source, pays, appareil, nouvelle ? 1 : 0],
+  );
+}
+
+export async function statsVisites() {
+  await preparer();
+  const q = (sql) => db().query(sql).then((r) => r.rows);
+  const AUJ = "(now() AT TIME ZONE 'America/Moncton')::date";
+  const somme = "COALESCE(SUM(visites),0)::int AS visites, COALESCE(SUM(vues),0)::int AS vues";
+  const top = (col) =>
+    q(`SELECT ${col} AS nom, ${somme} FROM visites WHERE jour > ${AUJ} - 30 GROUP BY ${col} ORDER BY visites DESC, vues DESC LIMIT 10`);
+  const [totaux] = await q(`SELECT
+      COALESCE(SUM(visites) FILTER (WHERE jour = ${AUJ}),0)::int AS aujourdhui,
+      COALESCE(SUM(visites) FILTER (WHERE jour = ${AUJ} - 1),0)::int AS hier,
+      COALESCE(SUM(visites) FILTER (WHERE jour > ${AUJ} - 7),0)::int AS sept_jours,
+      COALESCE(SUM(visites) FILTER (WHERE jour > ${AUJ} - 30),0)::int AS trente_jours,
+      COALESCE(SUM(visites),0)::int AS total,
+      COALESCE(SUM(vues) FILTER (WHERE jour > ${AUJ} - 30),0)::int AS vues_30,
+      MIN(jour) AS depuis
+    FROM visites`);
+  const jours = await q(`SELECT to_char(d, 'YYYY-MM-DD') AS jour, COALESCE(SUM(v.visites),0)::int AS visites
+    FROM generate_series(${AUJ} - 13, ${AUJ}, interval '1 day') d
+    LEFT JOIN visites v ON v.jour = d::date GROUP BY d ORDER BY d`);
+  const [pages, sources, pays, appareils] = await Promise.all([top("page"), top("source"), top("pays"), top("appareil")]);
+  return { totaux, jours, pages, sources, pays, appareils };
 }

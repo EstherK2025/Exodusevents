@@ -1,9 +1,10 @@
 // Tableau de bord (GET/POST /api/admin) — protégé par ADMIN_PASSWORD.
-//   GET  ?table=devis|partenaires        → liste des enregistrements
+//   GET  ?table=devis|partenaires|avis   → liste des enregistrements
+//   GET  ?table=visites                  → statistiques de visites
 //   POST { table, id, statut }           → change le statut
 import { timingSafeEqual } from "node:crypto";
 import { lireCorps } from "./_mail.js";
-import { dbActive, lister, changerStatut, TABLES, STATUTS } from "./_db.js";
+import { dbActive, lister, changerStatut, statsVisites, TABLES, STATUTS } from "./_db.js";
 
 function autorise(req) {
   const attendu = process.env.ADMIN_PASSWORD || "";
@@ -25,6 +26,7 @@ export default async function handler(req, res) {
   try {
     if (req.method === "GET") {
       const table = req.query?.table;
+      if (table === "visites") return res.status(200).json(await statsVisites());
       if (!TABLES[table]) return res.status(400).json({ error: "Table inconnue." });
       return res.status(200).json({ lignes: await lister(table), statuts: STATUTS });
     }

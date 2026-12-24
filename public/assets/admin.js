@@ -5,7 +5,7 @@
   var KEY = "exodus-admin";
   var pass = "";
   try { pass = sessionStorage.getItem(KEY) || ""; } catch (e) {}
-  var tab = "devis", data = { devis: [], partenaires: [], avis: [] };
+  var tab = "devis", data = { devis: [], partenaires: [], avis: [] }, visites = null;
   var LIB = { nouveau: "Nouveau", en_cours: "En cours", traite: "Traité", archive: "Archivé" };
   var LIB_AVIS = { nouveau: "À approuver", publie: "Publié sur le site", archive: "Refusé / masqué" };
   var CHAMPS = {
@@ -36,10 +36,65 @@
       $("#admin-app").hidden = false;
       try { sessionStorage.setItem(KEY, pass); } catch (e) {}
       afficher();
+      chargerVisites();
     });
   }
 
+  function chargerVisites() {
+    return api("GET", "?table=visites").then(function (j) {
+      visites = j;
+      $('[data-count="visites"]').textContent = j.totaux.aujourdhui ? j.totaux.aujourdhui + " auj." : "";
+      if (tab === "visites") afficherVisites();
+    }).catch(function (x) { visites = { erreur: x.message }; if (tab === "visites") afficherVisites(); });
+  }
+
+  var nomPays = function (c) {
+    try { return c && c !== "??" ? new Intl.DisplayNames(["fr"], { type: "region" }).of(c) : "Inconnu"; } catch (e) { return c; }
+  };
+  var NOMS_SOURCE = { direct: "Accès direct / lien", instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", snapchat: "Snapchat", whatsapp: "WhatsApp", linkedin: "LinkedIn", google: "Google", bing: "Bing", youtube: "YouTube" };
+  var NOMS_PAGE = { "/": "Accueil (FR)", "/en": "Accueil (EN)", "/lady-k": "Portfolio Lady K", "/meet-lady-k": "Portfolio Lady K (EN)", "/confidentialite": "Confidentialité", "/privacy": "Privacy" };
+
+  function bloc(titre, lignes, nom) {
+    var max = Math.max.apply(null, lignes.map(function (l) { return l.visites || l.vues; }).concat([1]));
+    return '<div class="vst-bloc"><h3>' + titre + "</h3>" + (lignes.length ? lignes.map(function (l) {
+      var v = l.visites || l.vues;
+      return '<div class="vst-ligne"><span>' + esc(nom(l.nom)) + "</span><b>" + l.visites + ' <small>visite' + (l.visites > 1 ? "s" : "") + " · " + l.vues + " vue" + (l.vues > 1 ? "s" : "") + '</small></b><i style="width:' + Math.round(v / max * 100) + '%"></i></div>';
+    }).join("") : '<p class="muted">Pas encore de données.</p>') + "</div>";
+  }
+
+  function afficherVisites() {
+    var box = $("[data-stats]");
+    if (!visites) { box.innerHTML = '<p class="muted">Chargement…</p>'; return; }
+    if (visites.erreur) { box.innerHTML = '<p class="form-error">' + esc(visites.erreur) + "</p>"; return; }
+    var t = visites.totaux, max = Math.max.apply(null, visites.jours.map(function (j) { return j.visites; }).concat([1]));
+    var depuis = t.depuis ? new Date(t.depuis).toLocaleDateString("fr-CA", { dateStyle: "long", timeZone: "UTC" }) : "";
+    box.innerHTML =
+      '<div class="vst-kpi">' +
+      [["Aujourd'hui", t.aujourdhui], ["Hier", t.hier], ["7 derniers jours", t.sept_jours], ["30 derniers jours", t.trente_jours], ["Pages vues (30 j)", t.vues_30], ["Total", t.total]]
+        .map(function (k) { return "<div><b>" + k[1].toLocaleString("fr-CA") + "</b><span>" + k[0] + "</span></div>"; }).join("") + "</div>" +
+      '<div class="vst-bloc"><h3>Visites des 14 derniers jours</h3><div class="vst-jours">' +
+      visites.jours.map(function (j) {
+        var d = new Date(j.jour + "T12:00:00");
+        return '<div title="' + j.visites + ' visite(s)"><em>' + (j.visites || "") + '</em><i style="height:' + Math.max(2, Math.round(j.visites / max * 100)) + '%"></i><span>' + d.toLocaleDateString("fr-CA", { day: "numeric", month: "short" }).replace(".", "") + "</span></div>";
+      }).join("") + "</div></div>" +
+      '<div class="vst-grille">' +
+      bloc("D'où viennent les visiteurs", visites.sources, function (n) { return NOMS_SOURCE[n] || n; }) +
+      bloc("Pays", visites.pays, nomPays) +
+      bloc("Pages les plus vues", visites.pages, function (n) { return NOMS_PAGE[n] || n; }) +
+      bloc("Appareils", visites.appareils, function (n) { return n.charAt(0).toUpperCase() + n.slice(1); }) +
+      "</div>" +
+      '<p class="muted vst-note">Une visite = une personne qui arrive sur le site (plusieurs pages vues comptent pour une seule visite). Les 4 tableaux portent sur les 30 derniers jours. Les robots et vos propres passages sur /admin ne sont pas comptés.' + (depuis ? " Compteur actif depuis le " + depuis + "." : "") +
+      ' Astuce : ajoutez <code>?src=instagram</code> (ou tiktok, snapchat…) à la fin de vos liens pour savoir quelle publication vous amène des visiteurs.</p>' +
+      '<div class="btn-row"><button class="btn btn--ghost" type="button" data-refresh>Actualiser</button></div>';
+  }
+
   function afficher() {
+    var v = tab === "visites";
+    $("[data-stats]").hidden = !v;
+    $("[data-list]").hidden = v;
+    $("[data-filters]").hidden = v;
+    $("[data-csv]").hidden = v;
+    if (v) { afficherVisites(); return; }
     ["devis", "partenaires", "avis"].forEach(function (t) {
       var n = data[t].filter(function (l) { return l.statut === "nouveau"; }).length;
       $('[data-count="' + t + '"]').textContent = n ? n + " nouveau" + (n > 1 ? "x" : "") : "";
@@ -86,6 +141,7 @@
       location.reload();
     }
     if (e.target.closest("[data-csv]")) exporter();
+    if (e.target.closest("[data-refresh]")) { visites = null; afficherVisites(); chargerVisites(); }
   });
   document.addEventListener("change", function (e) {
     var s = e.target.closest("select[data-id]");

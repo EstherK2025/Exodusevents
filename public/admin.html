@@ -49,6 +49,7 @@
 <script defer src="/assets/exodus.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/assets/visite.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -109,8 +110,9 @@
         <button type="button" role="tab" data-tab="devis" aria-selected="true">Consultations <b data-count="devis"></b></button>
         <button type="button" role="tab" data-tab="partenaires" aria-selected="false">Partenaires <b data-count="partenaires"></b></button>
         <button type="button" role="tab" data-tab="avis" aria-selected="false">Avis <b data-count="avis"></b></button>
+        <button type="button" role="tab" data-tab="visites" aria-selected="false">Visites <b data-count="visites"></b></button>
       </div>
-      <div class="admin-filters">
+      <div class="admin-filters" data-filters>
         <input type="search" placeholder="Rechercher un nom, un courriel, un service…" data-search aria-label="Rechercher">
         <select data-filter aria-label="Filtrer par statut">
           <option value="">Tous les statuts</option>
@@ -120,6 +122,7 @@
       </div>
       <p class="form-error" data-app-error role="alert"></p>
       <div class="admin-list" data-list></div>
+      <div class="vst" data-stats hidden></div>
     </div>
   </div>
 </section>
