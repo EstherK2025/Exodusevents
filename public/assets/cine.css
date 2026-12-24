@@ -385,3 +385,9 @@ a.offer-pill:hover { background: color-mix(in srgb, #ff5a3c 30%, transparent); t
 .cur button { font: inherit; font-size: 13px; color: var(--mute); background: none; border: 0; padding: 7px 14px; border-radius: 99px; cursor: pointer; }
 .cur button[aria-pressed="true"] { background: var(--fg); color: #0b0908; }
 @media (max-width: 900px) { .packs { grid-template-columns: 1fr; gap: 26px; } }
+/* Entretien mensuel */
+.care { margin-top: clamp(60px, 8vw, 100px); max-width: 640px; }
+.care-t { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.05; margin: 14px 0 10px; }
+.packs--care { grid-template-columns: repeat(2, 1fr); max-width: 860px; margin-top: 34px; }
+.packs--care .amount { margin-top: 14px; }
+@media (max-width: 900px) { .packs--care { grid-template-columns: 1fr; } }
