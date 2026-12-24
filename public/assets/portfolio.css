@@ -20,7 +20,7 @@
 /* accueil */
 .pf-hero { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; align-items: center; min-height: calc(100svh - var(--header-h)); max-width: 1160px; padding-block: 40px 90px; }
 .pf-top { display: inline-flex; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
-.pf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wine); box-shadow: 0 0 0 0 rgba(125, 29, 44, .5); animation: pouls 2.2s infinite; }
+.pf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wine); }
 @keyframes pouls { 70% { box-shadow: 0 0 0 10px rgba(125, 29, 44, 0); } 100% { box-shadow: 0 0 0 0 rgba(125, 29, 44, 0); } }
 .pf-hello { margin-top: 26px; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--mute); }
 .pf-name { margin: 6px 0 0; font-family: var(--display); text-transform: uppercase; font-size: clamp(4rem, 10.5vw, 9.6rem); line-height: .86; letter-spacing: -.01em; }
@@ -42,7 +42,7 @@
 .pf-social svg { width: 18px; height: 18px; }
 
 .pf-portrait { position: relative; justify-self: center; width: min(400px, 80vw); transform: translateY(var(--y, 0)); }
-.pf-ring { position: absolute; inset: -9% -14% -6% -10%; border-radius: 50%; border: 1px dashed rgba(125, 29, 44, .45); animation: tourne 40s linear infinite; }
+.pf-ring { position: absolute; inset: -9% -14% -6% -10%; border-radius: 50%; border: 1px dashed rgba(125, 29, 44, .45); }
 .pf-ring::before { content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--wine); top: 12%; left: 8%; }
 .pf-ring::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: radial-gradient(circle, rgba(125, 29, 44, .13), transparent 70%); }
 @keyframes tourne { to { transform: rotate(360deg); } }
