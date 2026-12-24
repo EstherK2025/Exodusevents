@@ -85,39 +85,46 @@
 </div>
 <main id="contenu">
 <link rel="stylesheet" href="/assets/portfolio.css">
+<script defer src="/assets/portfolio.js"></script>
 
-<div class="pf">
+<div class="pf" data-copied="Copied!" data-copy="Copy">
+<div class="pf-progress" aria-hidden="true"><i></i></div>
   <section class="pf-hero wrap" id="haut">
     <div class="pf-hero-text">
-      <span class="pf-tag reveal">Portfolio</span>
-      <h1 class="reveal">Hi, I'm Esther Kipre</h1>
-      <p class="pf-role reveal">People call me Lady K · Founder of Exodus · Websites and cybersecurity</p>
-      <p class="pf-lead reveal">I build websites for entrepreneurs and organizations, and I help them protect their data. I also coordinate events. I work in English and French, from Moncton.</p>
-      <div class="pf-btns reveal">
-        <a class="pf-btn" href="#projets">See my work <span aria-hidden="true">→</span></a>
-        <a class="pf-btn pf-btn--ghost" href="#contact-k">Contact me</a>
+      <p class="pf-top"><span class="pf-dot"></span>Portfolio · Moncton, NB</p>
+      <p class="pf-hello pf-in" style="--d:.1s">Hi, I'm</p>
+      <h1 class="pf-name" aria-label="Esther Kipre"><span class="pf-split" aria-hidden="true">Esther</span><span class="pf-name-2" aria-hidden="true"><em class="pf-split pf-split--serif">Kipre</em></span></h1>
+      <p class="pf-aka pf-in" style="--d:.9s">People call me <b>Lady K</b> · Founder of Exodus · Websites and cybersecurity</p>
+      <p class="pf-lead pf-in" style="--d:1.05s">I build websites for entrepreneurs and organizations, and I help them protect their data. I also coordinate events. In English and French, from Moncton.</p>
+      <div class="pf-btns pf-in" style="--d:1.2s">
+        <a class="pf-btn pf-mag" href="#projets">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="pf-btn pf-btn--ghost pf-mag" href="#contact-k">Contact me</a>
       </div>
-      <div class="pf-social reveal">
+      <div class="pf-social pf-in" style="--d:1.35s">
         <a href="https://www.instagram.com/exodusea__/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         <a href="https://www.tiktok.com/@exodusea__" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5"/><path d="M14 3c.5 2.8 2.3 4.5 5 4.8"/></svg></a>
         <a href="mailto:contact@exoduseagency.ca" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
       </div>
     </div>
-    <div class="pf-portrait reveal">
-      <div class="pf-circle"><img src="/assets/portfolio/esther-portrait.jpg" alt="Esther Kipre, Lady K" width="800" height="800"></div>
+    <div class="pf-portrait pf-in" style="--d:.3s">
+      <div class="pf-ring" aria-hidden="true"></div>
+      <div class="pf-tilt pf-card"><img src="/assets/portfolio/esther-portrait.jpg" alt="Esther Kipre, Lady K" width="800" height="1000" fetchpriority="high"><span class="pf-shine" aria-hidden="true"></span></div>
       <span class="pf-chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Cybersecurity graduate</span>
       <span class="pf-chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Custom websites</span>
       <span class="pf-chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 6 8M11 5c-1 4-4 7-7 8M13 21l4-9 4 9M14.5 18h5"/></svg>Bilingual EN · FR</span>
     </div>
+    <span class="pf-scroll" aria-hidden="true">Scroll<i></i></span>
   </section>
-
+  <section class="pf-nums wrap">
+    <div class="reveal"><b data-count>6</b><span>live projects</span></div>
+    <div class="reveal" style="--d:.1s"><b data-count>700+</b><span>people gathered at my events</span></div>
+    <div class="reveal" style="--d:.2s"><b data-count>2</b><span>working languages</span></div>
+  </section>
   <section class="pf-section wrap" id="a-propos-k">
-    <h2 class="pf-h reveal">About me</h2>
+    <p class="pf-kicker reveal"><span>01</span>About me</p>
+    <p class="pf-statement">I started Exodus in 2025. I build websites that bring in clients, and I make sure their data stays protected.</p>
     <div class="pf-about">
-      <div class="reveal">
-        <p>I started Exodus in 2025, at first around events. Today I focus on digital work: I build websites and web apps, make the first visuals for social media and take care of Google search visibility.</p>
-        <p>With ME-IT, I give cybersecurity awareness workshops for small businesses and schools, and I set up operating systems. My studies in management and cybersecurity help me understand what a client needs and make the right technical choices.</p>
-      </div>
+      <div class="reveal"><p>I take care of everything: design, the website, the first social media visuals and Google search visibility. With ME-IT, I also give cybersecurity awareness workshops for small businesses and schools.</p><p>My studies in management and cybersecurity help me understand what you need, and make the right technical choices.</p></div>
       <dl class="pf-facts reveal">
         <div><dt>City</dt><dd>Moncton, NB</dd></div>
         <div><dt>Languages</dt><dd>English, French</dd></div>
@@ -126,54 +133,45 @@
       </dl>
     </div>
   </section>
-
   <section class="pf-section wrap" id="projets">
-    <h2 class="pf-h reveal">My work</h2>
+    <p class="pf-kicker reveal"><span>02</span>My work</p>
     <p class="pf-swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Swipe to see all 6 projects</p>
     <div class="pf-works">
-      <article class="reveal"><img src="/assets/realisations/nadrey.jpg" alt="Nadrey Divine Beauty website" width="1100" height="688" loading="lazy"><div><b>Nadrey Divine Beauty</b><p>Website for a hair and nail salon: services, gallery, booking and WhatsApp.</p><ul><li>Business site</li><li>Booking</li></ul></div></article>
-      <article class="reveal"><img src="/assets/realisations/ayoka.jpg" alt="Ayoka website, African and exotic market" width="1100" height="688" loading="lazy"><div><b>Ayoka</b><p>Website for an African grocery store in Quebec City: online shop, cart, 3D store. I also made their social media videos.</p><ul><li>Online shop</li><li>Videos</li></ul></div></article>
-      <article class="reveal"><img src="/assets/realisations/eucharistia.jpg" alt="Eucharistia website" width="900" height="560" loading="lazy"><div><b>Eucharistia</b><p>Birthday website: animated invitation, online replies and guest tracking.</p><ul><li>Event</li><li>RSVP</li></ul></div></article>
-      <article class="reveal"><img src="/assets/realisations/mariage.jpg" alt="Wedding website" width="900" height="563" loading="lazy"><div><b>Wedding website</b><p>An envelope to open, a countdown, the schedule and RSVP.</p><ul><li>Wedding</li><li>RSVP</li></ul></div></article>
-      <article class="reveal"><img src="/assets/realisations/hello-flash.jpg" alt="Hello Flash game, Quiz Curieux" width="1100" height="688" loading="lazy"><div><b>Hello Flash · Quiz Curieux</b><p>A learning game: pick a topic or paste a text, and the game makes the questions. Levels, badges, a speed mode.</p><ul><li>Web app</li><li>Game</li></ul></div></article>
-      <article class="reveal"><img src="/assets/realisations/ladyk-app.jpg" alt="Lady K. Tu peux le faire app" width="420" height="909" loading="lazy"><div><b>Lady K. · Tu peux le faire</b><p>A personal growth web app: habits, savings, progress. It installs on your phone.</p><ul><li>Web app</li></ul></div></article>
+      <article class="reveal pf-tilt" style="--d:0.00s"><div class="pf-shot"><img src="/assets/realisations/nadrey.jpg" alt="Nadrey Divine Beauty" width="1100" height="688" loading="lazy"></div><div class="pf-wbody"><small>01 · Hair and nail salon</small><b>Nadrey Divine Beauty</b><p>Services, gallery, booking and WhatsApp.</p></div><span class="pf-shine" aria-hidden="true"></span></article>
+      <article class="reveal pf-tilt" style="--d:0.08s"><div class="pf-shot"><img src="/assets/realisations/ayoka.jpg" alt="Ayoka" width="1100" height="688" loading="lazy"></div><div class="pf-wbody"><small>02 · African grocery store in Quebec City</small><b>Ayoka</b><p>Online shop, cart, 3D store. I also made their videos.</p></div><span class="pf-shine" aria-hidden="true"></span></article>
+      <article class="reveal pf-tilt" style="--d:0.16s"><div class="pf-shot"><img src="/assets/realisations/eucharistia.jpg" alt="Eucharistia" width="900" height="560" loading="lazy"></div><div class="pf-wbody"><small>03 · Birthday website</small><b>Eucharistia</b><p>Animated invitation, online replies and guest tracking.</p></div><span class="pf-shine" aria-hidden="true"></span></article>
+      <article class="reveal pf-tilt" style="--d:0.00s"><div class="pf-shot"><img src="/assets/realisations/mariage.jpg" alt="Wedding website" width="900" height="563" loading="lazy"></div><div class="pf-wbody"><small>04 · Wedding</small><b>Wedding website</b><p>An envelope to open, a countdown, the schedule and RSVP.</p></div><span class="pf-shine" aria-hidden="true"></span></article>
+      <article class="reveal pf-tilt" style="--d:0.08s"><div class="pf-shot"><img src="/assets/realisations/hello-flash.jpg" alt="Hello Flash · Quiz Curieux" width="1100" height="688" loading="lazy"></div><div class="pf-wbody"><small>05 · Learning game</small><b>Hello Flash · Quiz Curieux</b><p>Pick a topic or paste a text, and the game makes the questions.</p></div><span class="pf-shine" aria-hidden="true"></span></article>
+      <article class="reveal pf-tilt" style="--d:0.16s"><div class="pf-shot"><img src="/assets/realisations/ladyk-app.jpg" alt="Lady K. · Tu peux le faire" width="420" height="909" loading="lazy"></div><div class="pf-wbody"><small>06 · Web app</small><b>Lady K. · Tu peux le faire</b><p>Habits, savings, progress. It installs on your phone.</p></div><span class="pf-shine" aria-hidden="true"></span></article>
     </div>
   </section>
-
   <section class="pf-section wrap">
-    <h2 class="pf-h reveal">Events I coordinated</h2>
+    <p class="pf-kicker reveal"><span>03</span>Events I coordinated</p>
     <div class="pf-stats">
-      <div class="reveal"><b>250–300</b><span>Nuit de Gloire 26–27</span><small>Chair of the organizing committee</small></div>
-      <div class="reveal"><b>250</b><span>La Traversée 2026</span><small>Planning and logistics</small></div>
-      <div class="reveal"><b>170</b><span>Olympiades d'Honneur 2026</span><small>Teams, logistics, sponsors</small></div>
-      <div class="reveal"><b>50</b><span>Gala de la Nuit des Reines</span><small>Preparation and logistics</small></div>
+      <div class="reveal" style="--d:0.00s"><b data-count>250–300</b><small>people</small><span>Nuit de Gloire 26–27</span><em>Chair of the organizing committee</em></div>
+      <div class="reveal" style="--d:0.08s"><b data-count>250</b><small>people</small><span>La Traversée 2026</span><em>Planning and logistics</em></div>
+      <div class="reveal" style="--d:0.16s"><b data-count>170</b><small>people</small><span>Olympiades d'Honneur 2026</span><em>Teams, logistics, sponsors</em></div>
+      <div class="reveal" style="--d:0.24s"><b data-count>50</b><small>people</small><span>Gala de la Nuit des Reines</span><em>Preparation and logistics</em></div>
     </div>
   </section>
-
   <section class="pf-section wrap">
-    <h2 class="pf-h reveal">Experience</h2>
-    <div class="pf-xp">
-      <article class="reveal"><small>Since 2025</small><b>Founder · Exodus Events Agency</b><p>Websites and web apps, social media visuals, search visibility, cybersecurity workshops.</p></article>
-      <article class="reveal"><small>ME-IT</small><b>Digital project coordination</b><p>I connect web development, design and marketing, and I plan the steps with the team.</p></article>
-      <article class="reveal"><small>Since 2025</small><b>Training and bilingual customer service</b><p>Bilingual trainer at TELUS Digital, after working as a bilingual representative at TELUS Health.</p></article>
-    </div>
+    <p class="pf-kicker reveal"><span>04</span>My path</p>
+    <ol class="pf-path">
+      <li class="reveal"><span class="pf-year">2022–23</span><div><b>Office Administration, Management option</b><p>CCNB, Dieppe · 93% average</p></div></li>
+      <li class="reveal"><span class="pf-year">2023–25</span><div><b>Cybersecurity diploma</b><p>CCNB, Dieppe · 88.7% average</p></div></li>
+      <li class="reveal"><span class="pf-year">2024</span><div><b>Google Cybersecurity Certificate</b><p>Professional certificate</p></div></li>
+      <li class="reveal"><span class="pf-year">2025</span><div><b>Founder · Exodus Events Agency</b><p>Websites and web apps, visuals, search visibility, cybersecurity workshops with ME-IT.</p></div></li>
+      <li class="reveal"><span class="pf-year">2025</span><div><b>Bilingual trainer · TELUS Digital</b><p>After working as a bilingual representative at TELUS Health.</p></div></li>
+      <li class="reveal"><span class="pf-year">2026</span><div><b>Event planning</b><p>Certificate, Zoom Académie</p></div></li>
+    </ol>
+    <p class="pf-kicker pf-kicker--small reveal">My tools</p>
+    <ul class="pf-tools reveal"><li>Next.js</li><li>WordPress</li><li>CapCut</li><li>Microsoft 365</li><li>pfSense</li><li>WatchGuard</li><li>Snort</li><li>Splunk</li><li>Pi-hole</li></ul>
   </section>
-
-  <section class="pf-section wrap">
-    <h2 class="pf-h reveal">Education and tools</h2>
-    <div class="pf-edu">
-      <article class="reveal"><small>CCNB, Dieppe · 2023–2025</small><b>Cybersecurity diploma</b><p>88.7% average</p></article>
-      <article class="reveal"><small>CCNB, Dieppe · 2022–2023</small><b>Office Administration, Management option</b><p>93% average</p></article>
-      <article class="reveal"><small>2024 · 2026</small><b>Certificates</b><p>Google Cybersecurity Certificate, event planning (Zoom Académie)</p></article>
-    </div>
-    <ul class="pf-tools reveal">
-      <li>Next.js</li><li>WordPress</li><li>CapCut</li><li>Microsoft 365</li><li>pfSense</li><li>WatchGuard</li><li>Snort</li><li>Splunk</li><li>Pi-hole</li>
-    </ul>
-  </section>
-
+  <section class="pf-quote wrap"><p class="reveal">«&nbsp;From genesis <em>to fulfilment.</em>&nbsp;»</p><small class="reveal">The Exodus motto</small></section>
   <section class="pf-section wrap pf-end" id="contact-k">
-    <h2 class="reveal">Want to work with me?</h2>
-    <p class="reveal">A website, an event, a question about keeping your data safe? Write to me, I answer myself.</p>
+    <p class="pf-kicker reveal"><span>05</span>Want to work with me?</p>
+    <h2 class="pf-big reveal">Let's talk.</h2>
+    <p class="pf-endp reveal">A website, an event, a question about keeping your data safe? Write to me, I answer myself.</p>
     <div class="pf-yn reveal" id="pf-yn">
       <button type="button" class="pf-btn" id="pf-oui">Yes</button>
       <button type="button" class="pf-btn pf-btn--ghost" id="pf-non" tabindex="-1">No</button>
@@ -187,37 +185,6 @@
       <p class="pf-or">or <a href="/en#contact">book a free call</a></p>
     </div>
   </section>
-<script>
-(function () {
-  var zone = document.getElementById("pf-yn"), non = document.getElementById("pf-non"), oui = document.getElementById("pf-oui");
-  var mail = document.getElementById("pf-mail"), copy = document.getElementById("pf-copy");
-  function fuir(e) {
-    if (e) e.preventDefault();
-    var z = zone.getBoundingClientRect(), b = non.getBoundingClientRect(), o = oui.getBoundingClientRect();
-    var x, y, n = 0;
-    do {
-      x = Math.random() * (z.width - b.width);
-      y = Math.random() * (z.height - b.height);
-      n++;
-    } while (n < 60 && ((Math.abs(z.left + x - o.left) < b.width + 20 && Math.abs(z.top + y - o.top) < b.height + 20) || Math.hypot(z.left + x - b.left, z.top + y - b.top) < 110));
-    non.style.left = x + "px"; non.style.top = y + "px"; non.classList.add("bouge");
-  }
-  ["pointerenter", "pointerdown", "touchstart", "click", "focus"].forEach(function (ev) { non.addEventListener(ev, fuir, { passive: false }); });
-  zone.addEventListener("pointermove", function (e) {
-    var b = non.getBoundingClientRect();
-    if (Math.abs(e.clientX - (b.left + b.width / 2)) < b.width / 2 + 40 && Math.abs(e.clientY - (b.top + b.height / 2)) < b.height / 2 + 40) fuir();
-  });
-  oui.addEventListener("click", function () {
-    zone.hidden = true; mail.hidden = false;
-    var a = mail.querySelector("a"); if (a) a.focus();
-  });
-  copy.addEventListener("click", function () {
-    var t = "contact@exoduseagency.ca";
-    var ok = function () { copy.textContent = "Copied!"; setTimeout(function () { copy.textContent = "Copy"; }, 2000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); 
-  });
-})();
-</script>
 </div>
 </main>
 <footer class="site-footer">
